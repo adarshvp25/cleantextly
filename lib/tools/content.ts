@@ -986,7 +986,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/character-counter": {
     introduction:
-      "Character count is the total number of characters — letters, numbers, punctuation, symbols, and spaces — in a piece of text. CleanTextly's Character Counter is a free online character counter that gives you a live count with spaces and without spaces, alongside letters, numbers, whitespace, words, sentences, paragraphs, lines, reading time, speaking time, and an estimated page count — all updating instantly as you type. Paste a tweet, a meta description, an essay, or a form field's contents, and every statistic recalculates in real time, entirely in your browser, with nothing uploaded or stored.",
+      "Character count is the total number of characters — letters, numbers, punctuation, symbols, and spaces — in a piece of text. CleanTextly's Character Counter is a free online character counter that gives you a live count with spaces and without spaces, alongside letters, numbers, whitespace, words, sentences, paragraphs, lines, reading time, speaking time, and an estimated page count — all updating instantly as you type. Paste a post, page description, essay, or form response, and every statistic updates in your browser as you type.",
     features: [
       {
         title: "12 Live Statistics",
@@ -994,9 +994,9 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
           "See characters (with and without spaces), letters, numbers, whitespace, words, sentences, paragraphs, lines, reading time, speaking time, and estimated pages all at once.",
       },
       {
-        title: "Accurate Unicode Character Counting",
+        title: "Unicode-Aware Character Counting",
         description:
-          "Emoji and other multi-byte characters are counted as a single character each, and letters are correctly recognized across scripts — including right-to-left languages like Arabic and Hebrew.",
+          "The counter works with Unicode code points rather than JavaScript's UTF-16 code units. Most individual emoji count as one code point; a displayed symbol made from multiple code points, such as a joined family emoji, can count as more than one. Letters are recognized across scripts, including Arabic and Hebrew.",
       },
       {
         title: "Instant Updates",
@@ -1040,18 +1040,18 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       outputLabel: "Live Statistics",
       input: "CleanTextly counts characters instantly. Try it now!",
       output:
-        "Characters (With Spaces): 52\nCharacters (No Spaces): 46\nLetters: 44\nNumbers: 0\nWhitespace: 6\nWords: 7\nSentences: 2\nReading Time: 1 min\nSpeaking Time: 1 min\nEstimated Pages: 0",
+        "Characters (With Spaces): 52\nCharacters (No Spaces): 46\nLetters: 44\nNumbers: 0\nWhitespace: 6\nWords: 7\nSentences: 2\nParagraphs: 1\nLines: 1\nReading Time: 1 min\nSpeaking Time: 1 min\nEstimated Pages: 0",
     },
     useCases: [
       {
         title: "Social & Messaging Character Limits",
         description:
-          "Check social media posts, captions, and SMS messages against strict character limits before you post or send.",
+          "Check the length of posts, captions, and messages before publishing or sending. For SMS, encoding and provider rules affect message segments; this tool counts characters but does not calculate SMS segments.",
       },
       {
         title: "Writing SEO Titles & Meta Descriptions",
         description:
-          "Keep page titles and meta descriptions within the character counts search engines display in full.",
+          "Draft and compare page titles and meta descriptions by character count. Search snippets can be truncated according to pixel width, device, and query, so character count is a drafting guide rather than a guarantee of how much text Google will display.",
       },
       {
         title: "Meeting Form & Field Character Limits",
@@ -1081,6 +1081,11 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
           "Yes. Spaces, punctuation marks, and symbols are all included in the Characters (With Spaces) total. Characters (No Spaces) still includes punctuation and symbols — it only excludes whitespace.",
       },
       {
+        question: "Do tabs and line breaks count as characters?",
+        answer:
+          "Yes. Tabs and line breaks are whitespace, so they are included in Characters (With Spaces) and excluded from Characters (No Spaces). This is useful when checking text copied from documents or spreadsheets.",
+      },
+      {
         question: "What's the difference between Characters and Letters?",
         answer:
           "Characters counts every character exactly as typed, including numbers, punctuation, symbols, and spaces. Letters counts only alphabetic characters, in any script.",
@@ -1096,14 +1101,19 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
           "Paste or type your text into the box above — every statistic, including character count with and without spaces, updates instantly with nothing to click or upload.",
       },
       {
-        question: "Does this tool count emoji correctly?",
+        question: "How does the counter count emoji and combined symbols?",
         answer:
-          "Yes. Each emoji counts as a single character, even multi-byte ones that other tools sometimes count as two or more.",
+          "The counter counts Unicode code points, not user-perceived grapheme clusters. A basic emoji such as 🙂 is one code point and counts as one. Some displayed emoji, including family or flag sequences, are made from multiple code points and can count as more than one.",
+      },
+      {
+        question: "Does the counter calculate SMS message segments?",
+        answer:
+          "No. It reports character totals, but it does not determine SMS encoding or segment counts. SMS message length can depend on the character encoding and the rules used by the messaging provider.",
       },
       {
         question: "How is reading time calculated?",
         answer:
-          "Reading time is estimated at 200 words per minute, and speaking time at 130 words per minute — both always rounded up, so even a single word shows a 1-minute estimate.",
+          "Reading time is estimated at 200 words per minute, and speaking time at 130 words per minute — both rounded up to the next whole minute when the text contains words.",
       },
       {
         question: "How is the estimated page count calculated?",
@@ -1118,7 +1128,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         question: "Is my text uploaded to a server?",
         answer:
-          "No. All counting happens entirely in your browser. Your text is never sent to a server or stored.",
+          "No. The counting calculations run entirely in your browser. The text you enter is not sent to a CleanTextly processing endpoint.",
       },
     ],
     relatedTools: [

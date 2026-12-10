@@ -1040,7 +1040,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       outputLabel: "Live Statistics",
       input: "CleanTextly counts characters instantly. Try it now!",
       output:
-        "Characters (With Spaces): 52\nCharacters (No Spaces): 46\nLetters: 44\nNumbers: 0\nWhitespace: 6\nWords: 7\nSentences: 2\nReading Time: 1 min\nSpeaking Time: 1 min\nEstimated Pages: 0",
+        "Characters (With Spaces): 52\nCharacters (No Spaces): 46\nLetters: 44\nNumbers: 0\nWhitespace: 6\nWords: 7\nSentences: 2\nParagraphs: 1\nLines: 1\nReading Time: 1 min\nSpeaking Time: 1 min\nEstimated Pages: 0",
     },
     useCases: [
       {

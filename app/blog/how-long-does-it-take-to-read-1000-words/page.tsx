@@ -39,7 +39,6 @@ export const metadata: Metadata = {
 
 const readingSpeedRows: { wpm: string; time: string }[] = [
   { wpm: "150 WPM", time: "6 min 40 sec" },
-  { wpm: "183 WPM (oral reading average)", time: "5 min 28 sec" },
   { wpm: "200 WPM", time: "5 min" },
   { wpm: "238 WPM (non-fiction average)", time: "4 min 12 sec" },
   { wpm: "260 WPM (fiction average)", time: "3 min 51 sec" },

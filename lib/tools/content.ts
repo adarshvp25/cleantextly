@@ -1796,7 +1796,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         title: "Slow, Average & Fast Presets, Plus Custom WPM",
         description:
-          "Choose Slow (150 WPM), Average (200 WPM), or Fast (300 WPM), or type any custom words-per-minute value of your own.",
+          "Choose Slow (150 WPM), Average (238 WPM), or Fast (300 WPM), or type any custom words-per-minute value of your own.",
       },
       {
         title: "Full Text Statistics",
@@ -1847,7 +1847,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       input:
         "CleanTextly's Reading Time Calculator estimates how long it takes to read any piece of text. Paste an article, an email, or a set of instructions, and the tool instantly shows word count, character count, sentence count, paragraph count, and an estimated reading time based on your chosen reading speed.",
       output:
-        "Words: 49\nCharacters: 303\nSentences: 2\nParagraphs: 1\nEstimated Reading Time: 15 sec\nBased on 200 words per minute",
+        "Words: 49\nCharacters: 303\nSentences: 2\nParagraphs: 1\nEstimated Reading Time: 12 sec\nBased on 238 words per minute",
     },
     useCases: [
       {
@@ -1885,7 +1885,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         question: "What reading speed should I use?",
         answer:
-          "200 words per minute is a commonly used average for adult silent reading, and is the default here. Use the Slow (150 WPM) or Fast (300 WPM) presets, or a custom value, if you want an estimate for a different kind of reader.",
+          "238 words per minute is the reported average adult silent reading rate for English non-fiction in a 2019 meta-analysis. It is the default here; use the Slow (150 WPM) or Fast (300 WPM) presets, or a custom value, for a different pace. The research average is not a prediction for every reader or language.",
       },
       {
         question: "What is WPM?",
@@ -1895,12 +1895,12 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         question: "How long does it take to read 1,000 words?",
         answer:
-          "At the default 200 WPM, 1,000 words takes about 5 minutes to read. At a slower 150 WPM it's closer to 6 min 40 sec, and at a faster 300 WPM it's about 3 min 20 sec.",
+          "At the default 238 WPM English non-fiction average, 1,000 words takes about 4 min 12 sec to read. At 150 WPM it's about 6 min 40 sec, and at 300 WPM it's about 3 min 20 sec.",
       },
       {
         question: "How long does it take to read 2,000 words?",
         answer:
-          "At the default 200 WPM, 2,000 words takes about 10 minutes to read. At 150 WPM that's roughly 13 min 20 sec, and at 300 WPM about 6 min 40 sec.",
+          "At the default 238 WPM English non-fiction average, 2,000 words takes about 8 min 24 sec to read. At 150 WPM that's roughly 13 min 20 sec, and at 300 WPM about 6 min 40 sec.",
       },
       {
         question: "Can I calculate reading time for an article or blog post?",
@@ -1915,7 +1915,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         question: "Can I calculate speaking time too?",
         answer:
-          "Yes. Estimated Speaking Time is shown alongside reading time, using a default speaking speed of 130 words per minute that you can also adjust.",
+          "Yes. Estimated Speaking Time is shown alongside reading time, using a default oral-reading speed of 183 words per minute that you can also adjust. This is a research average for English oral reading, not a universal presentation or conversation rate.",
       },
       {
         question: "Is my text uploaded anywhere?",

@@ -1806,7 +1806,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         title: "Estimated Speaking Time",
         description:
-          "A separate, adjustable estimate (130 WPM by default) for scripts, presentations, or anything meant to be read aloud.",
+          "A separate, adjustable estimate (183 WPM by default) based on the reported English oral-reading average; use your own pace for presentations or conversational speaking.",
       },
       {
         title: "Human-Readable Duration",
@@ -1880,7 +1880,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         question: "How is reading time calculated?",
         answer:
-          "Reading time is calculated by dividing the word count by a reading speed in words per minute, then converting the result into seconds: (words ÷ WPM) × 60. For example, 500 words at 200 WPM works out to about 2 min 30 sec.",
+          "Reading time is calculated by dividing the word count by a reading speed in words per minute, then converting the result into seconds: (words ÷ WPM) × 60. For example, 500 words at 238 WPM works out to about 2 min 6 sec.",
       },
       {
         question: "What reading speed should I use?",

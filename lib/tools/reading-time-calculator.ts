@@ -6,18 +6,18 @@ export type ReadingSpeedPreset = {
   wpm: number
 }
 
-// Matches the "Slow / Average / Fast" framing readers already recognize,
-// with Average kept at the same 200 WPM baseline used elsewhere on the
-// site (Word Counter, Character Counter) so estimates stay consistent
-// across tools.
+// The Average preset uses the 238 WPM English non-fiction silent-reading
+// estimate from Brysbaert's 2019 meta-analysis. The speaking default uses
+// the paper's 183 WPM oral-reading estimate. These are reference averages;
+// users can still select a preset or enter a custom pace.
 export const READING_SPEED_PRESETS: ReadingSpeedPreset[] = [
   { label: "Slow", wpm: 150 },
-  { label: "Average", wpm: 200 },
+  { label: "Average", wpm: 238 },
   { label: "Fast", wpm: 300 },
 ]
 
-export const DEFAULT_READING_WPM = 200
-export const DEFAULT_SPEAKING_WPM = 130
+export const DEFAULT_READING_WPM = 238
+export const DEFAULT_SPEAKING_WPM = 183
 
 export const MIN_WPM = 1
 export const MAX_WPM = 1000

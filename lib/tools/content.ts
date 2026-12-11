@@ -844,7 +844,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/word-counter": {
     introduction:
-      "CleanTextly's Word Counter lets you count words online and see a live breakdown of any text — words, characters (with and without spaces), lines, paragraphs, sentences, and an estimated reading time — updating instantly as you type. Paste an essay, an email draft, or a social media post, and every statistic recalculates in real time, entirely in your browser, with nothing uploaded or stored.",
+      "CleanTextly's free online Word Counter helps you find out how many words are in a text, essay, paragraph, email, or social media post. Paste or type your text to see a live word count alongside characters (with and without spaces), lines, paragraphs, sentences, and estimated reading time. Counts update as you type, and your text stays in your browser.",
     features: [
       {
         title: "7 Live Statistics",
@@ -928,6 +928,11 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
         question: "What is a word counter?",
         answer:
           "A word counter is a tool that counts how many words are in a piece of text, along with related statistics like characters, sentences, and paragraphs — it's the online equivalent of the word count shown in a word processor.",
+      },
+      {
+        question: "How many words are in my text?",
+        answer:
+          "Paste or type your text into the Word Counter. The Words statistic shows the total immediately and updates as you edit, so you can check how many words are in a sentence, paragraph, essay, or longer document.",
       },
       {
         question: "How do I count words online?",

@@ -13,7 +13,7 @@ const post = getRequiredBlogPost("how-long-does-it-take-to-read-1000-words")
 
 const title = "How Long Does It Take to Read 1,000 Words?"
 const description =
-  "Find out how long it takes to read 1,000 words at different reading speeds, plus estimates for 500, 2,000, and 3,000 words and how to calculate reading time."
+  "Learn how long it takes to read 1,000 words using research-backed reading speeds for non-fiction, fiction, and reading aloud, plus time estimates for other word counts."
 
 export const metadata: Metadata = {
   title,
@@ -38,18 +38,18 @@ export const metadata: Metadata = {
 }
 
 const readingSpeedRows: { wpm: string; time: string }[] = [
-  { wpm: "150 WPM (slow)", time: "6 min 40 sec" },
-  { wpm: "200 WPM (average)", time: "5 min" },
-  { wpm: "250 WPM", time: "4 min" },
-  { wpm: "300 WPM (fast)", time: "3 min 20 sec" },
-  { wpm: "400 WPM", time: "2 min 30 sec" },
+  { wpm: "150 WPM", time: "6 min 40 sec" },
+  { wpm: "200 WPM", time: "5 min" },
+  { wpm: "238 WPM (non-fiction average)", time: "4 min 12 sec" },
+  { wpm: "260 WPM (fiction average)", time: "3 min 51 sec" },
+  { wpm: "300 WPM", time: "3 min 20 sec" },
 ]
 
 const wordCountRows: { words: string; time: string }[] = [
-  { words: "500 words", time: "2 min 30 sec" },
-  { words: "1,000 words", time: "5 min" },
-  { words: "2,000 words", time: "10 min" },
-  { words: "3,000 words", time: "15 min" },
+  { words: "500 words", time: "2 min 6 sec" },
+  { words: "1,000 words", time: "4 min 12 sec" },
+  { words: "2,000 words", time: "8 min 24 sec" },
+  { words: "3,000 words", time: "12 min 36 sec" },
 ]
 
 const readingFactors: ToolFeature[] = [
@@ -112,18 +112,19 @@ export default function HowLongToRead1000WordsPage() {
         <article className="mt-16 flex flex-col gap-16">
           <div>
             <p className="text-muted-foreground">
-              On average, reading 1,000 words takes about 5 minutes at a
-              typical silent reading speed of 200 words per minute (WPM).
-              Slower readers may take closer to 7 minutes, while faster
-              readers can get through the same 1,000 words in around 3
-              minutes.
+              Reading 1,000 words of English non-fiction takes about 4
+              minutes and 12 seconds at the average adult silent reading
+              rate of 238 words per minute (WPM). Fiction averages 260 WPM,
+              which puts 1,000 words at about 3 minutes and 51 seconds.
+              Reading the same amount aloud takes about 5 minutes and 28
+              seconds at the research average of 183 WPM.
             </p>
             <p className="mt-4 text-muted-foreground">
-              The exact time depends mainly on reading speed, which is
-              usually measured in words per minute. Once you know a WPM
-              value, the calculation is simple: divide the word count by
-              that speed. The table below breaks down 1,000 words across
-              several common reading speeds.
+              These are research averages, not guarantees for every reader
+              or every text. Your actual time depends on reading speed,
+              vocabulary, text difficulty, familiarity with the subject,
+              and whether you are reading silently or aloud. To estimate
+              your own time, divide the word count by your chosen WPM rate.
             </p>
           </div>
 
@@ -132,10 +133,10 @@ export default function HowLongToRead1000WordsPage() {
               How Long Does It Take to Read 1,000 Words?
             </h2>
             <p className="mt-4 text-muted-foreground">
-              There&apos;s no single reading speed that applies to everyone,
-              so here&apos;s how long 1,000 words takes at a range of
-              reasonable WPM values, from a slower, careful pace to a fast
-              reading speed:
+              The research averages are 238 WPM for adult silent reading
+              of English non-fiction and 260 WPM for fiction. The table
+              includes those benchmarks alongside other useful speeds so
+              you can estimate a slower or faster personal pace:
             </p>
             <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-card">
               <table className="w-full text-left text-sm">
@@ -162,10 +163,10 @@ export default function HowLongToRead1000WordsPage() {
               </table>
             </div>
             <p className="mt-6 text-muted-foreground">
-              200 WPM is a commonly used baseline for adult silent reading,
-              which puts 1,000 words at roughly 5 minutes for most readers —
-              but treat that as a reasonable middle estimate, not a fixed
-              rule.
+              The 238 WPM and 260 WPM figures are averages reported for
+              English non-fiction and fiction respectively. Individual
+              reading rates vary substantially, so use the figures as
+              starting points rather than personal predictions.
             </p>
           </div>
 
@@ -174,19 +175,19 @@ export default function HowLongToRead1000WordsPage() {
               How Long Does It Take to Read 1,000 Words Aloud?
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Speaking is generally measured separately from silent reading,
-              since reading text out loud is slower — you&apos;re producing
-              each word, not just recognizing it. A commonly used assumption
-              for comfortable, clear speech is around 130 words per minute.
-              Using that speaking-speed assumption, 1,000 words works out to
-              about 7 min 42 sec to read aloud.
+              Reading aloud is slower than silent reading for most people.
+              A meta-analysis of 77 studies involving 5,965 participants
+              estimated an average adult oral reading rate of 183 WPM.
+              At that pace, reading 1,000 words aloud takes about 5 minutes
+              and 28 seconds.
             </p>
             <p className="mt-4 text-muted-foreground">
-              That&apos;s an assumption, not a universal fact — actual
-              speaking pace varies with the speaker, the material, and
-              whether there are pauses for emphasis or breath. A script
-              read quickly might land closer to 150 WPM, while a slow,
-              deliberate reading could drop well below 130 WPM.
+              Oral reading rate is not identical to presentation or
+              conversational speaking speed. Pauses, emphasis, audience
+              interaction, and the complexity of the material can all
+              change how long a spoken script takes. For a presentation,
+              time yourself reading a representative section at the pace
+              you intend to use.
             </p>
           </div>
 
@@ -195,8 +196,9 @@ export default function HowLongToRead1000WordsPage() {
               How Long Does It Take to Read 500, 2,000, and 3,000 Words?
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Using the same 200 WPM baseline as above, here&apos;s how
-              reading time scales for other common word counts:
+              Using the 238 WPM adult non-fiction average as a reference,
+              here&apos;s how reading time scales for other common word
+              counts. These are estimates rounded to the nearest second:
             </p>
             <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-card">
               <table className="w-full text-left text-sm">
@@ -206,7 +208,7 @@ export default function HowLongToRead1000WordsPage() {
                       Word Count
                     </th>
                     <th scope="col" className="px-4 py-3 font-semibold text-card-foreground">
-                      Time at 200 WPM
+                      Time at 238 WPM
                     </th>
                   </tr>
                 </thead>
@@ -243,13 +245,14 @@ export default function HowLongToRead1000WordsPage() {
               result is the reading time in minutes. For example:
             </p>
             <p className="mt-4 rounded-lg border border-border bg-muted/40 px-4 py-3 text-center font-mono text-sm text-card-foreground">
-              1,000 words ÷ 200 WPM = 5 minutes
+              1,000 words ÷ 238 WPM ≈ 4 min 12 sec
             </p>
             <p className="mt-4 text-muted-foreground">
-              When the result isn&apos;t a whole number, the leftover
-              fraction of a minute converts to seconds by multiplying by
-              60. At 150 WPM, for instance, 1,000 ÷ 150 = 6.67 minutes, and
-              0.67 × 60 ≈ 40 seconds — so 6 min 40 sec in total.
+              When the result isn&apos;t a whole number, multiply the
+              fractional minute by 60 to convert it to seconds. For
+              example, 1,000 ÷ 238 ≈ 4.2017 minutes; the fractional
+              0.2017 × 60 is about 12 seconds, giving approximately
+              4 min 12 sec.
             </p>
           </div>
 
@@ -263,19 +266,35 @@ export default function HowLongToRead1000WordsPage() {
           <div>
             <h2 className={h2Class}>What Is a Typical Reading Speed?</h2>
             <p className="mt-4 text-muted-foreground">
-              Average reading speed is best treated as a range rather than
-              one exact number. Estimates for adult silent reading commonly
-              fall somewhere between about 150 and 300 words per minute,
-              with 200 WPM widely used as a reasonable middle value for
-              general, moderately easy text. Reading speed isn&apos;t fixed,
-              though — it changes with the factors above, and it&apos;s not
-              accurate to say everyone reads at exactly one speed.
+              A 2019 meta-analysis by Marc Brysbaert reviewed 190 studies
+              involving 18,573 participants. It estimated an average silent
+              reading rate of 238 WPM for English non-fiction and 260 WPM
+              for fiction. For non-fiction, most adult native English
+              readers in the studies fell between 175 and 300 WPM. The
+              analysis also found an average oral reading rate of 183 WPM
+              across 77 studies involving 5,965 participants.
             </p>
             <p className="mt-4 text-muted-foreground">
-              Because of that range, the most useful approach is to pick a
-              WPM value that roughly matches your own pace, or the pace of
-              your intended audience, rather than relying on a single
-              average.
+              These findings describe group averages, not a required pace.
+              Reading rates tend to be lower for people reading in a second
+              language, and they change with age, text difficulty, and
+              reading purpose. The research is specifically about English,
+              so its word-per-minute estimates should not automatically be
+              treated as universal benchmarks for every language.
+            </p>
+            <p className="mt-4 text-muted-foreground">
+              Research source:{" "}
+              <a
+                href="https://doi.org/10.1016/j.jml.2019.104047"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Marc Brysbaert, “How many words do we read per minute? A
+                review and meta-analysis of reading rate,” Journal of
+                Memory and Language (2019)
+              </a>
+              .
             </p>
           </div>
 
@@ -309,24 +328,25 @@ export default function HowLongToRead1000WordsPage() {
             <h2 className={h2Class}>Reading Time vs Speaking Time</h2>
             <p className="mt-4 text-muted-foreground">
               Reading time and speaking time aren&apos;t the same thing.
-              Silent reading is typically measured around 150–300 WPM,
-              while speaking a text aloud is slower — often assumed to be
-              somewhere around 130–150 WPM — because producing each word
-              out loud takes longer than simply recognizing it on the page.
-              When you need to time a script or presentation, use a
-              speaking-speed estimate rather than a silent-reading one.
+              For English adults, the research averages are 238 WPM for
+              non-fiction silent reading, 260 WPM for fiction, and 183 WPM
+              for oral reading. Oral reading and prepared presentations are
+              not exactly the same task: presentations often include
+              deliberate pauses, emphasis, and audience interaction. Use
+              the oral-reading figure as a reference, then rehearse your
+              actual script for a more reliable estimate.
             </p>
           </div>
 
           <div>
             <h2 className={h2Class}>Conclusion</h2>
             <p className="mt-4 text-muted-foreground">
-              At a typical silent reading speed of 200 WPM, 1,000 words
-              takes about 5 minutes to read — but the real answer depends on
-              your reading speed, ranging from roughly 2 min 30 sec for a
-              fast reader to closer to 7 minutes for a slower one. The same
+              At the research average of 238 WPM for English non-fiction,
+              1,000 words takes about 4 minutes and 12 seconds to read
+              silently. The average is 260 WPM for fiction and 183 WPM for
+              reading aloud. Your own result may differ, but the same
               word-count-divided-by-WPM formula works for any length of
-              text, at whatever speed fits you or your audience.
+              text when you use a realistic speed for the reader and task.
             </p>
             <p className="mt-4 text-muted-foreground">
               For an instant estimate on your own writing, paste it into the{" "}

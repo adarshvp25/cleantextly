@@ -8,7 +8,7 @@ import { siteConfig, ogImage } from "@/lib/site"
 
 const title = "Remove Extra Spaces Online – Free Text Space Remover"
 const description =
-  "Remove extra spaces from text online instantly with our free text space remover. Collapse multiple spaces and tabs while keeping normal word spacing and line breaks intact."
+  "Remove extra spaces from text online with this free text cleaner. Collapse repeated spaces, remove all spaces, or remove all whitespace including line breaks."
 
 export const metadata: Metadata = {
   title,
@@ -49,9 +49,8 @@ export default function RemoveExtraSpacesPage() {
             Remove Extra Spaces
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Remove extra spaces from text online — repeated spaces and tabs
-            collapse instantly, while normal word spacing and line breaks
-            stay exactly as they were.
+            Clean up text your way: collapse repeated spaces, remove every
+            space and tab, or remove all whitespace including line breaks.
           </p>
         </div>
 

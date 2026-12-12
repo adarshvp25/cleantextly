@@ -1413,27 +1413,27 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/remove-extra-spaces": {
     introduction:
-      "If you're looking to remove spaces from text, what you actually want is usually to remove the extra, repeated ones — not every space. CleanTextly's Remove Extra Spaces tool does exactly that, cleaning up messy whitespace and letting you remove extra spaces online instantly. Paste in a paragraph, a pasted spreadsheet cell, or a block of copied text, and every run of repeated spaces or tabs collapses down to a single space as you type — while normal single spaces between words, and your line breaks, are left exactly as they were. This isn't a tool that strips every space from your text; it only removes the extra, unnecessary ones.",
+      "CleanTextly's free online Remove Extra Spaces tool gives you three ways to clean text: collapse repeated spaces and tabs, remove every ordinary space and tab, or remove all whitespace including line breaks. Paste text from a document, spreadsheet, or message and see the result update instantly in your browser. Your text is never uploaded.",
     features: [
       {
-        title: "Removes Extra Spaces & Repeated Tabs",
+        title: "Three Cleanup Modes",
         description:
-          "Every run of repeated spaces or tabs collapses to a single space, so double- and triple-spaced text — and stray tabs — get normalized automatically.",
+          "Choose Collapse Extra Spaces to normalize repeated spacing, Remove All Spaces to delete spaces and tabs, or Remove All Whitespace to delete spaces, tabs, and line breaks.",
       },
       {
-        title: "Keeps Normal Word Spacing Intact",
+        title: "Preserves Paragraphs When Collapsing",
         description:
-          "Single spaces between words are never touched — this tool removes extra spacing, not the spacing that makes your text readable.",
+          "The default mode keeps line breaks and blank paragraphs while trimming line edges and reducing repeated spaces or tabs to one space.",
       },
       {
         title: "Instant, Live Cleanup",
         description:
-          "Extra spaces are removed as you type or paste — there's no button to click and no submit step.",
+          "The output and character/word statistics update immediately as you type or change the cleanup mode.",
       },
       {
-        title: "Preserves Line Breaks & Paragraphs",
+        title: "Copy, Paste & Download",
         description:
-          "Blank lines and paragraph breaks are left exactly as written — only the spacing within each line is cleaned up.",
+          "Copy the cleaned text, paste text from your clipboard, or download the output as a .txt file.",
       },
       {
         title: "100% Private",
@@ -1447,83 +1447,83 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
         description: "Add the text you want to clean up into the Input box.",
       },
       {
-        title: "Watch extra spaces disappear",
+        title: "Choose a cleanup mode",
         description:
-          "Repeated spaces and tabs are collapsed instantly as you type — there's nothing to run.",
+          "Select Collapse Extra Spaces, Remove All Spaces, or Remove All Whitespace depending on what you need to delete.",
       },
       {
-        title: "Review the live statistics",
+        title: "Review the live result",
         description:
-          "See exactly how many spaces were removed, along with character and word counts, updating in real time.",
+          "The output and input/output character and word counts update as you type or switch modes.",
       },
       {
-        title: "Copy, paste, or download",
+        title: "Copy or download",
         description:
-          "Copy the cleaned text to your clipboard, paste directly from your clipboard into the input, or download it as a .txt file.",
+          "Copy the cleaned text, paste new text into the input, or download the result as a .txt file.",
       },
     ],
     example: {
-      title: "Cleaning Up Text With Extra Spaces",
+      title: "Collapse Repeated Spaces",
       input: "Hello    world   this   is    CleanTextly",
       output: "Hello world this is CleanTextly",
     },
     useCases: [
       {
-        title: "Cleaning Text Copied From Word or PDFs",
+        title: "Cleaning Text Copied From Documents",
         description:
-          "Remove extra spaces left behind when copying text out of a Word document, PDF, or other document into a plain-text field.",
+          "Collapse repeated spaces and tabs left behind when copying text out of Word documents, PDFs, or other sources.",
       },
       {
-        title: "Cleaning Spreadsheet & Copied Data",
+        title: "Removing Spaces From Data",
         description:
-          "Normalize inconsistent spacing in text copied from Excel, Google Sheets, or other spreadsheet cells before using it elsewhere.",
+          "Delete all spaces and tabs from identifiers, codes, or values while keeping the original line structure.",
+      },
+      {
+        title: "Joining Text Without Whitespace",
+        description:
+          "Remove all whitespace, including line breaks, when you need to join text into one continuous string.",
+      },
+      {
+        title: "Preparing Spreadsheet & Pasted Data",
+        description:
+          "Normalize inconsistent spacing in text copied from Excel, Google Sheets, or other spreadsheet cells.",
       },
       {
         title: "Preparing Content for Publishing",
         description:
-          "Clean up double-spaced or tab-separated text before pasting it into a CMS, markdown file, or documentation page.",
-      },
-      {
-        title: "Fixing Repeated Spaces & Tabs",
-        description:
-          "Normalize text that accumulated extra spaces from double-spacing after periods or inconsistent tab use.",
-      },
-      {
-        title: "Preparing Text for Import",
-        description:
-          "Clean up spacing in names, addresses, or values before importing them into another system, spreadsheet, or database.",
+          "Clean up double-spaced or tab-separated text before pasting it into a CMS, Markdown file, or documentation page.",
       },
     ],
     faqs: [
       {
-        question: "What does this remove-extra-spaces tool do?",
-        answer:
-          "It collapses runs of repeated spaces and tabs down to a single space, cleaning up messy inline whitespace while leaving normal single spaces between words, line breaks, and paragraph breaks exactly as they were.",
-      },
-      {
-        question: "Does this remove all the spaces from my text?",
-        answer:
-          "No. It only removes extra, repeated spaces and tabs — normal single spaces between words are always preserved so your text stays readable.",
-      },
-      {
         question: "How do I remove extra spaces from text online?",
         answer:
-          "Paste your text into the Input box. Every run of repeated spaces or tabs is collapsed to a single space automatically, with no button to click.",
+          "Paste your text into the Input box and keep Collapse Extra Spaces selected. Repeated spaces and tabs are reduced to one space automatically, while line breaks remain.",
       },
       {
-        question: "Does it handle multiple spaces and tabs the same way?",
+        question: "How do I remove all spaces from text?",
         answer:
-          "Yes. Both repeated spaces and tabs are treated as extra whitespace and collapsed to a single space, whether they appear on their own or mixed together.",
+          "Choose Remove All Spaces. The tool deletes ordinary spaces and tabs throughout your text but keeps line breaks, so separate lines remain separate.",
       },
       {
-        question: "Will it remove blank lines or merge my paragraphs?",
+        question: "How do I remove all whitespace from text?",
         answer:
-          "No. This tool only cleans horizontal spacing within each line — blank lines and paragraph breaks are left untouched. Use the Remove Empty Lines tool if you also want to remove blank lines.",
+          "Choose Remove All Whitespace to delete spaces, tabs, and line breaks, joining the remaining characters into one continuous string.",
       },
       {
-        question: "Can I use it to clean text copied from Excel, Word, PDFs, or spreadsheets?",
+        question: "What's the difference between the three cleanup modes?",
         answer:
-          "Yes. Text pasted from Excel, Word, PDFs, or any spreadsheet often carries extra spaces and tabs, and this tool cleans that up the same way it handles any other pasted text — entirely in your browser.",
+          "Collapse Extra Spaces keeps one space between words and preserves line breaks. Remove All Spaces deletes spaces and tabs but keeps line breaks. Remove All Whitespace deletes spaces, tabs, and line breaks.",
+      },
+      {
+        question: "Will the default mode remove blank lines or merge my paragraphs?",
+        answer:
+          "No. Collapse Extra Spaces cleans horizontal spacing within each line and leaves paragraph breaks in place. The Remove All Whitespace mode is the option that removes line breaks.",
+      },
+      {
+        question: "Can I clean text copied from Excel, Word, PDFs, or spreadsheets?",
+        answer:
+          "Yes. Paste text from Excel, Word, PDFs, or another source, then choose the cleanup mode that matches the result you need. Processing happens in your browser.",
       },
       {
         question: "Is my text uploaded to a server?",

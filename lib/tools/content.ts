@@ -1963,7 +1963,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         title: "Unicode & Emoji Safe",
         description:
-          "Text is reversed by full character, not raw code unit, so emoji and accented letters stay intact instead of getting corrupted.",
+          "Text is reversed by visible character (grapheme cluster), keeping family emoji, skin-tone emoji, combining accents, and Indic-script character sequences together.",
       },
     ],
     howToUse: [
@@ -2043,7 +2043,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         question: "Does the text reverser work with Unicode and emojis?",
         answer:
-          "Yes. Text is reversed by full character rather than raw code unit, so emoji and accented letters come out intact instead of being split or corrupted.",
+          "Yes. Reversal uses Unicode grapheme clusters, so multi-code-point characters such as family emoji, skin-tone emoji, combining accents, and Indic-script character sequences stay together.",
       },
       {
         question: "Is this text reverser free?",

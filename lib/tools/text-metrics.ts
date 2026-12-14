@@ -1,9 +1,15 @@
-// Split by Unicode code point rather than UTF-16 code unit, so multi-unit
-// characters — most emoji, astral-plane symbols — are treated as one
-// character each instead of two. Shared by any tool that needs an accurate
-// character count.
+// Segment text into user-perceived characters (Unicode grapheme clusters).
+// This keeps joined emoji, flags, skin-tone modifiers, and combining marks
+// together instead of counting each underlying code point separately.
+const graphemeSegmenter = new Intl.Segmenter(undefined, {
+  granularity: "grapheme",
+})
+
 export function toCharacters(input: string): string[] {
-  return Array.from(input)
+  return Array.from(
+    graphemeSegmenter.segment(input),
+    ({ segment }) => segment,
+  )
 }
 
 export function countCharacters(input: string): number {

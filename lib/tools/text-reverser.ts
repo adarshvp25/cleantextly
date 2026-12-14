@@ -1,5 +1,5 @@
 import { analyzeText } from "@/lib/tools/word-counter"
-import { countCharacters, toCharacters } from "@/lib/tools/text-metrics"
+import { countCharacters } from "@/lib/tools/text-metrics"
 
 export type ReversalMode = "text" | "words" | "each-word" | "lines"
 
@@ -18,34 +18,21 @@ export type ReverseTextResult = {
   outputWords: number
 }
 
-// Same code-point splitting as toCharacters(), except a CRLF pair is kept
-// together as one atomic unit instead of two separate entries. Without
-// this, reversing the array would flip "\r\n" into "\n\r" — a different,
-// non-standard line ending that renders in a <textarea> as an extra blank
-// line. A lone "\r" or "\n" is already a single code point, so it's
-// unaffected and needs no special handling.
-function toReversalUnits(input: string): string[] {
-  const codePoints = toCharacters(input)
-  const units: string[] = []
+// Segment by Unicode grapheme cluster rather than code point. A visible
+// character can contain multiple code points, including ZWJ emoji sequences,
+// skin-tone modifiers, combining accents, and Indic-script vowel signs.
+// Intl.Segmenter keeps each of these sequences together when reversing.
+const graphemeSegmenter = new Intl.Segmenter(undefined, {
+  granularity: "grapheme",
+})
 
-  for (let i = 0; i < codePoints.length; i++) {
-    if (codePoints[i] === "\r" && codePoints[i + 1] === "\n") {
-      units.push("\r\n")
-      i++
-    } else {
-      units.push(codePoints[i])
-    }
-  }
-
-  return units
-}
-
-// Reverses by Unicode code point (via toReversalUnits, built on the shared
-// toCharacters splitter), not UTF-16 code unit, so a surrogate-pair emoji
-// stays intact as one character instead of having its two halves swapped —
-// and a CRLF line ending stays intact as "\r\n" instead of becoming "\n\r".
 function reverseCharacters(text: string): string {
-  return toReversalUnits(text).reverse().join("")
+  return Array.from(
+    graphemeSegmenter.segment(text),
+    ({ segment }) => segment,
+  )
+    .reverse()
+    .join("")
 }
 
 function reverseWordsInLine(line: string): string {
@@ -53,9 +40,8 @@ function reverseWordsInLine(line: string): string {
   return words.reverse().join(" ")
 }
 
-// Only the non-whitespace runs are replaced in place, so every space, tab,
-// and line ending stays exactly where it was — this is the one mode that
-// preserves the input's original whitespace byte-for-byte.
+// Only non-whitespace runs are replaced, so spaces, tabs, and line endings
+// stay exactly where they were while each word is reversed by grapheme.
 function reverseEachWord(input: string): string {
   return input.replace(/\S+/g, (word) => reverseCharacters(word))
 }
@@ -64,13 +50,8 @@ function reverseLines(input: string): string {
   return input.split(/\r\n|\r|\n/).reverse().join("\n")
 }
 
-// Operates per line so paragraph/line structure survives — reversing word
-// order across an entire multi-line document (treating line breaks as just
-// another separator) would scramble that structure, which is what the
-// separate Reverse Lines mode is for. Runs of whitespace between words are
-// normalized to a single space, since there's no single correct way to
-// redistribute irregular spacing once the words around it have swapped
-// places.
+// Operates per line so paragraph/line structure survives. Runs of whitespace
+// between words are normalized to a single space after the words are swapped.
 function reverseWords(input: string): string {
   return input.split(/\r\n|\r|\n/).map(reverseWordsInLine).join("\n")
 }

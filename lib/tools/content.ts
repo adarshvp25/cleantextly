@@ -1001,7 +1001,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         title: "Unicode-Aware Character Counting",
         description:
-          "The counter works with Unicode code points rather than JavaScript's UTF-16 code units. Most individual emoji count as one code point; a displayed symbol made from multiple code points, such as a joined family emoji, can count as more than one. Letters are recognized across scripts, including Arabic and Hebrew.",
+          "The counter measures user-perceived characters (Unicode grapheme clusters), rather than UTF-16 code units or individual code points. Joined family emoji, flags, skin-tone emoji, and letters with combining marks each stay together as one visible character. Letters are recognized across scripts, including Arabic and Hebrew.",
       },
       {
         title: "Instant Updates",
@@ -1071,7 +1071,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         title: "Checking Multilingual & Emoji-Heavy Text",
         description:
-          "Get an accurate character count for text mixing scripts, accented letters, and emoji — without the inflated counts other tools can produce.",
+          "Count visible characters in text mixing scripts, accented letters, combining marks, flags, and joined emoji. Each grapheme cluster is counted as one user-perceived character.",
       },
     ],
     faqs: [
@@ -1108,7 +1108,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         question: "How does the counter count emoji and combined symbols?",
         answer:
-          "The counter counts Unicode code points, not user-perceived grapheme clusters. A basic emoji such as 🙂 is one code point and counts as one. Some displayed emoji, including family or flag sequences, are made from multiple code points and can count as more than one.",
+          "The counter counts user-perceived characters (Unicode grapheme clusters). A basic emoji such as 🙂 counts as one, and joined sequences such as 👨‍👩‍👧‍👦, skin-tone emoji such as 👍🏽, flags such as 🇮🇳, and a letter with a combining accent each count as one visible character.",
       },
       {
         question: "Does the counter calculate SMS message segments?",

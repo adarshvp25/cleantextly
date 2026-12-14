@@ -6,9 +6,9 @@ import { ToolStructuredData } from "@/components/tools/content/tool-structured-d
 import { toolContent } from "@/lib/tools/content"
 import { siteConfig, ogImage } from "@/lib/site"
 
-const title = "Character Counter & Character Count Online – Free Tool"
+const title = "Character Counter Online – Count Characters With or Without Spaces"
 const description =
-  "Count characters online instantly — with or without spaces — plus words, letters, numbers, and more. Free, fast, and completely private in your browser."
+  "Count visible characters online instantly, with or without spaces. Also count words, letters, numbers and more. Free, fast and private in your browser."
 
 export const metadata: Metadata = {
   title,

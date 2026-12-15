@@ -56,8 +56,8 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <GoogleAnalytics gaId="G-X85RQHHX94" />
       </body>
-      <GoogleAnalytics gaId="G-X85RQHHX94" />
     </html>
   );
 }

@@ -1938,7 +1938,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/text-reverser": {
     introduction:
-      "CleanTextly's Text Reverser is a free online text reverser and reverse text generator that flips your text instantly as you type. Paste or type anything and reverse text online in four different ways — the full text character by character, the order of your words, the letters inside each word, or the order of your lines — all without uploading anything or leaving your browser.",
+      "CleanTextly's free online Text Reverser turns text backwards instantly as you type. Use it as a reverse text generator to flip every character, change the order of words, reverse the letters inside each word, or move the last line to the top. The result updates live, and all processing happens in your browser — your text is never uploaded.",
     features: [
       {
         title: "Reverse Text",
@@ -1963,7 +1963,12 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         title: "Unicode & Emoji Safe",
         description:
-          "Text is reversed by visible character (grapheme cluster), keeping family emoji, skin-tone emoji, combining accents, and Indic-script character sequences together.",
+          "Text mode reverses visible characters (grapheme clusters), keeping family emoji, skin-tone emoji, flags, combining accents, and Indic-script character sequences together.",
+      },
+      {
+        title: "Live Preview, Copy & Download",
+        description:
+          "See the reversed result update as you type or change modes, then copy it or download the output as a plain-text file.",
       },
     ],
     howToUse: [
@@ -2044,6 +2049,26 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
         question: "Does the text reverser work with Unicode and emojis?",
         answer:
           "Yes. Reversal uses Unicode grapheme clusters, so multi-code-point characters such as family emoji, skin-tone emoji, combining accents, and Indic-script character sequences stay together.",
+      },
+      {
+        question: "How do I write text backwards online?",
+        answer:
+          "Paste or type your text into the input box and keep Reverse Text selected. The tool puts the last visible character first and updates the output immediately. Choose another mode if you only want to reverse word order, each word, or the lines.",
+      },
+      {
+        question: "Can I reverse the order of words without spelling them backwards?",
+        answer:
+          "Yes. Select Reverse Words. Each word keeps its original spelling, but the words change order on each line. For example, \"one two three\" becomes \"three two one\".",
+      },
+      {
+        question: "Does a text reverser turn letters upside down or mirror them?",
+        answer:
+          "No. This tool changes the order of characters; it does not replace letters with upside-down or mirror-lookalike symbols. Use an upside-down text generator if you want stylized, rotated-looking characters.",
+      },
+      {
+        question: "Can I reverse Arabic or Hebrew text?",
+        answer:
+          "The tool reverses the stored order of visible characters. Arabic and Hebrew use right-to-left display rules, so the result may look unexpected when the browser lays it out. Reversing text does not convert its writing direction.",
       },
       {
         question: "Is this text reverser free?",

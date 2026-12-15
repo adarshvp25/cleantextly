@@ -18,14 +18,21 @@ export function CopyButton({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(value)
+    } catch {
+      // Clipboard API unavailable or permission denied; nothing to recover.
+      return
+    }
+
+    try {
       sendGAEvent("event", "tool_copy", {
         tool_path: window.location.pathname,
       })
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
     } catch {
-      // Clipboard API unavailable or permission denied; nothing to recover.
+      // Analytics must never prevent a successful copy from updating the UI.
     }
+
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
   }
 
   return (

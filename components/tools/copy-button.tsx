@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { sendGAEvent } from "@next/third-parties/google"
 import { Check, Copy } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -17,6 +18,9 @@ export function CopyButton({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(value)
+      sendGAEvent("event", "tool_copy", {
+        tool_path: window.location.pathname,
+      })
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {

@@ -78,6 +78,13 @@ export default function Home() {
         </ul>
       </section>
 
+      <section aria-labelledby="text-wrapped-heading" className="w-full border-y border-border bg-gradient-to-r from-indigo-950 to-slate-950 py-14 text-white">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:text-left">
+          <div><p className="text-sm font-semibold uppercase tracking-[0.18em] text-violet-200">New experiment</p><h2 id="text-wrapped-heading" className="mt-2 text-3xl font-bold">Meet your Text Wrapped</h2><p className="mt-2 max-w-xl text-indigo-100">Discover your writing patterns and create a shareable snapshot. Free, instant, and private in your browser.</p></div>
+          <Button render={<Link href="/text-wrapped" />} nativeButton={false} size="lg" className="bg-white text-slate-950 hover:bg-indigo-100">Try Text Wrapped</Button>
+        </div>
+      </section>
+
       <section
         id="tools"
         aria-labelledby="tools-heading"

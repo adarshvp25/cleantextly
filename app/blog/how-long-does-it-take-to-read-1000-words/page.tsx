@@ -48,8 +48,11 @@ const readingSpeedRows: { wpm: string; time: string }[] = [
 const wordCountRows: { words: string; time: string }[] = [
   { words: "500 words", time: "2 min 6 sec" },
   { words: "1,000 words", time: "4 min 12 sec" },
+  { words: "1,200 words", time: "5 min 03 sec" },
   { words: "2,000 words", time: "8 min 24 sec" },
   { words: "3,000 words", time: "12 min 36 sec" },
+  { words: "7,000 words", time: "29 min 25 sec" },
+  { words: "8,000 words", time: "33 min 37 sec" },
 ]
 
 const readingFactors: ToolFeature[] = [
@@ -193,7 +196,7 @@ export default function HowLongToRead1000WordsPage() {
 
           <div>
             <h2 className={h2Class}>
-              How Long Does It Take to Read 500, 2,000, and 3,000 Words?
+              How Long Does It Take to Read 500, 1,200, 2,000, 3,000, and 7,000–8,000 Words?
             </h2>
             <p className="mt-4 text-muted-foreground">
               Using the 238 WPM adult non-fiction average as a reference,

@@ -7,9 +7,9 @@ import { ToolStructuredData } from "@/components/tools/content/tool-structured-d
 import { toolContent } from "@/lib/tools/content"
 import { siteConfig, ogImage } from "@/lib/site"
 
-const title = "Reading Time Calculator Online – Free Reading Time Estimator"
+const title = "Free Reading Time Calculator – Estimate Time to Read"
 const description =
-  "Calculate reading time online with our free Reading Time Calculator. Paste your text to get estimated reading time, word count, character count, and more instantly."
+  "Use this free reading time calculator to estimate how long your text takes to read. Paste text, set your reading speed in WPM, and see the time instantly."
 
 export const metadata: Metadata = {
   title,
@@ -47,11 +47,10 @@ export default function ReadingTimeCalculatorPage() {
       <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Reading Time Calculator
+            Free Reading Time Calculator
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Estimate how long it takes to read your text with live
-            reading-time, word-count, and text statistics.
+            Find out how long it takes to read your text. Get an instant estimate, adjust your reading speed in words per minute, and check your text statistics.
           </p>
         </div>
 

@@ -42,14 +42,61 @@ export function TextWrappedTool(){
   if(!hasText)return
   const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=1500
   const ctx=canvas.getContext("2d");if(!ctx)return
-  const g=ctx.createLinearGradient(0,0,1200,1500);g.addColorStop(0,"#111827");g.addColorStop(1,"#312e81");ctx.fillStyle=g;ctx.fillRect(0,0,1200,1500)
-  ctx.fillStyle="#c4b5fd";ctx.font="bold 34px Arial";ctx.fillText("CLEANTEXTLY / TEXT WRAPPED",90,110)
-  ctx.fillStyle="#fff";ctx.font="bold 82px Arial";ctx.fillText("Your words.",90,270);ctx.fillText("Your story.",90,365)
-  ctx.fillStyle="#a5b4fc";ctx.font="bold 62px Arial";ctx.fillText(stats.style,90,520)
-  ctx.fillStyle="#e5e7eb";ctx.font="30px Arial";ctx.fillText(stats.note,90,590,1000)
-  const items=[["WORDS",String(stats.words)],["CHARACTERS",String(stats.characters)],["SENTENCES",String(stats.sentences)],["READING TIME",stats.readingMinutes+" min"]]
-  items.forEach((item,i)=>{const x=90+(i%2)*520,y=760+Math.floor(i/2)*210;ctx.fillStyle="rgba(255,255,255,.10)";ctx.fillRect(x,y,460,150);ctx.fillStyle="#c4b5fd";ctx.font="bold 24px Arial";ctx.fillText(item[0],x+28,y+48);ctx.fillStyle="#fff";ctx.font="bold 58px Arial";ctx.fillText(item[1],x+28,y+112)})
-  ctx.fillStyle="#cbd5e1";ctx.font="26px Arial";ctx.fillText("Made privately in your browser · cleantextly.com",90,1370)
+  const roundRect=(x:number,y:number,w:number,h:number,r:number)=>{
+   ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.closePath()
+  }
+  const drawWrapped=(value:string,x:number,y:number,maxWidth:number,lineHeight:number,maxLines:number)=>{
+   const words=value.split(/\\s+/);let line="";let lines=0
+   for(const word of words){
+    const next=line?line+" "+word:word
+    if(ctx.measureText(next).width>maxWidth&&line){
+     if(lines<maxLines){ctx.fillText(line,x,y+lines*lineHeight);lines++}
+     line=word
+    }else line=next
+   }
+   if(line&&lines<maxLines)ctx.fillText(line,x,y+lines*lineHeight)
+  }
+  const bg=ctx.createLinearGradient(0,0,1200,1500)
+  bg.addColorStop(0,"#10152f");bg.addColorStop(.55,"#20245a");bg.addColorStop(1,"#382b78")
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1200,1500)
+  // Soft ambient highlights and a restrained editorial frame.
+  const glow=ctx.createRadialGradient(1010,180,20,1010,180,620)
+  glow.addColorStop(0,"rgba(167,139,250,.24)");glow.addColorStop(1,"rgba(167,139,250,0)")
+  ctx.fillStyle=glow;ctx.fillRect(0,0,1200,900)
+  ctx.strokeStyle="rgba(221,214,254,.18)";ctx.lineWidth=2
+  roundRect(38,38,1124,1424,34);ctx.stroke()
+  ctx.textAlign="left";ctx.textBaseline="alphabetic"
+  ctx.fillStyle="#c4b5fd";ctx.font="700 25px Arial"
+  ctx.fillText("CLEANTEXTLY",86,112)
+  ctx.fillStyle="rgba(221,214,254,.55)";ctx.font="600 20px Arial"
+  ctx.fillText("TEXT WRAPPED  /  YOUR WRITING SNAPSHOT",86,151)
+  ctx.fillStyle="#fff";ctx.font="700 88px Arial"
+  ctx.fillText("Your words.",86,300);ctx.fillText("Your story.",86,398)
+  ctx.fillStyle="#a5b4fc";ctx.font="700 24px Arial"
+  ctx.fillText("YOUR WRITING VIBE",88,515)
+  ctx.fillStyle="#fff";ctx.font="700 62px Arial"
+  ctx.fillText(stats.style,86,594)
+  ctx.fillStyle="#dbe2ff";ctx.font="400 27px Arial"
+  drawWrapped(stats.note,88,650,1000,39,2)
+  // Accent rule separates the interpretation from the measurable snapshot.
+  const rule=ctx.createLinearGradient(88,0,1112,0)
+  rule.addColorStop(0,"#a78bfa");rule.addColorStop(1,"rgba(167,139,250,0)")
+  ctx.fillStyle=rule;ctx.fillRect(88,770,1024,3)
+  const items=[["01","WORDS",String(stats.words)],["02","CHARACTERS",String(stats.characters)],["03","SENTENCES",String(stats.sentences)],["04","READING TIME",stats.readingMinutes+" min"]]
+  items.forEach((item,i)=>{
+   const x=88+(i%2)*530,y=824+Math.floor(i/2)*205
+   ctx.fillStyle="rgba(255,255,255,.085)";roundRect(x,y,484,164,20);ctx.fill()
+   ctx.strokeStyle="rgba(196,181,253,.18)";ctx.lineWidth=1.5;ctx.stroke()
+   ctx.fillStyle="#a5b4fc";ctx.font="700 18px Arial";ctx.fillText(item[0],x+26,y+39)
+   ctx.fillStyle="#c4b5fd";ctx.font="700 19px Arial";ctx.fillText(item[1],x+72,y+39)
+   ctx.fillStyle="#fff";ctx.font="700 54px Arial";ctx.fillText(item[2],x+26,y+112)
+  })
+  ctx.fillStyle="rgba(221,226,255,.72)";ctx.font="400 21px Arial"
+  ctx.fillText("A little snapshot of how you write.",88,1324)
+  ctx.fillStyle="#c4b5fd";ctx.font="700 21px Arial"
+  ctx.fillText("MADE PRIVATELY IN YOUR BROWSER",88,1380)
+  ctx.fillStyle="rgba(221,226,255,.65)";ctx.font="400 19px Arial"
+  ctx.fillText("CLEANTEXTLY.COM",88,1418)
   const a=document.createElement("a");a.download="my-text-wrapped.png";a.href=canvas.toDataURL("image/png");a.click()
  }
  return <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">

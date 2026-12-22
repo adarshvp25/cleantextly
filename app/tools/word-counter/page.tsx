@@ -6,9 +6,9 @@ import { ToolStructuredData } from "@/components/tools/content/tool-structured-d
 import { toolContent } from "@/lib/tools/content"
 import { siteConfig, ogImage } from "@/lib/site"
 
-const title = "Word Counter Online – Free Word Count Tool"
+const title = "Free Word Counter – Count Words Online Instantly"
 const description =
-  "Find out how many words are in your text with this free online word counter. Get instant word, character, line, paragraph, sentence, and reading-time counts — privately in your browser."
+  "Count how many words are in any text, essay or paragraph with a free online word counter. See live word, character, sentence and reading-time totals in your browser."
 
 export const metadata: Metadata = {
   title,
@@ -46,7 +46,7 @@ export default function WordCounterPage() {
       <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Word Counter
+            Free Online Word Counter
           </h1>
           <p className="mt-3 text-muted-foreground">
             Paste or type your text to count words online instantly, with

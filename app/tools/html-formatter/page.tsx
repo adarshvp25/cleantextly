@@ -8,7 +8,7 @@ import { siteConfig, ogImage } from "@/lib/site"
 
 const title = "HTML Formatter & Beautifier Online - Free HTML Formatter"
 const description =
-  "Format and beautify HTML online for free. Paste minified or messy HTML and get clean, consistently indented markup instantly — entirely in your browser, no upload required."
+  "Format and beautify HTML online. Paste messy or minified markup to get clean, indented code instantly in your browser."
 
 export const metadata: Metadata = {
   title,

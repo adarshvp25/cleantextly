@@ -935,6 +935,11 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
           "Paste or type your text into the Word Counter. The Words statistic shows the total immediately and updates as you edit, so you can check how many words are in a sentence, paragraph, essay, or longer document.",
       },
       {
+        question: "How many words is this?",
+        answer:
+          "Paste the text you want to check into the box above. The live Words total shows how many words are in your text, whether it is a sentence, paragraph, essay, article, or message. The count updates automatically whenever you edit the text.",
+      },
+      {
         question: "How do I count words online?",
         answer:
           "Paste or type your text into the Input box — the Words statistic, along with every other statistic, updates instantly with nothing to click or upload.",
@@ -1104,6 +1109,11 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
         question: "How do I count characters online?",
         answer:
           "Paste or type your text into the box above — every statistic, including character count with and without spaces, updates instantly with nothing to click or upload.",
+      },
+      {
+        question: "How many characters are in my text?",
+        answer:
+          "Paste or type your text into the Character Counter. The Characters (With Spaces) total includes letters, numbers, punctuation, symbols, spaces, tabs, and line breaks. The Characters (No Spaces) total excludes whitespace. Both totals update as you edit.",
       },
       {
         question: "How does the counter count emoji and combined symbols?",

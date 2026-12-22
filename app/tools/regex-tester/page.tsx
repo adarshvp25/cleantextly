@@ -8,7 +8,7 @@ import { siteConfig, ogImage } from "@/lib/site"
 
 const title = "Regex Tester Online - Free Regular Expression Tester"
 const description =
-  "Test regular expressions online for free. This JavaScript regex tester highlights matches instantly, shows capture groups, and checks your pattern for errors — all in your browser."
+  "Test JavaScript regular expressions online. Highlight matches, inspect capture groups, and check patterns for errors."
 
 export const metadata: Metadata = {
   title,

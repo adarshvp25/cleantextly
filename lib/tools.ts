@@ -14,7 +14,9 @@ export type Tool = {
   featured?: number
 }
 
-export const tools: Tool[] = [\n  {\n    name: "Word Cloud Generator",\n    description: "Turn text into colourful word cloud artwork you can download and share.",\n    icon: Cloud,\n    href: "/tools/word-cloud-generator",\n    category: "creative-tools",\n    featured: 0,\n  },
+export const tools: Tool[] = [
+  {
+    name: "Word Cloud Generator",\n    description: "Turn text into colourful word cloud artwork you can download and share.",\n    icon: Cloud,\n    href: "/tools/word-cloud-generator",\n    category: "creative-tools",\n    featured: 0,\n  },
   {
     name: "Remove Duplicate Lines",
     description: "Delete repeated lines from any block of text.",

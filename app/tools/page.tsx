@@ -13,7 +13,7 @@ import type { ToolFaq } from "@/lib/tools/content"
 
 const title = "Free Online Text Tools — CleanTextly"
 const description =
-  "Browse every free, browser-based text tool from CleanTextly: remove duplicate lines, format JSON, convert case, sort text, convert CSV to JSON, and count words. No sign-up required."
+  "Explore CleanTextly's free online text tools for counting, cleaning, formatting, and converting text. No sign-up required."
 
 export const metadata: Metadata = {
   title,

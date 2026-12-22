@@ -105,7 +105,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading id="tools-heading" title="Your everyday essentials" description="Reliable, free tools to clean, count, convert and format text — all in one place." />
           <div className="mt-10"><ToolGrid tools={getFeaturedTools()} /></div>
-          <div className="mt-9 flex justify-center"><Button render={<Link href="/tools"/>} nativeButton={false} variant="outline" size="lg" className="rounded-xl bg-card">Explore all {getFeaturedTools().length}+ featured tools <ArrowRight className="ml-2 size-4"/></Button></div>
+          <div className="mt-9 flex justify-center"><Button render={<Link href="/tools"/>} nativeButton={false} variant="outline" size="lg" className="rounded-xl bg-card">Browse all tools <ArrowRight className="ml-2 size-4"/></Button></div>
         </div>
       </section>
 

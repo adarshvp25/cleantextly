@@ -13,7 +13,7 @@ const post = getRequiredBlogPost("how-long-does-it-take-to-read-1000-words")
 
 const title = "How Long Does It Take to Read 1,000 Words?"
 const description =
-  "Learn how long it takes to read 1,000 words using research-backed reading speeds for non-fiction, fiction, and reading aloud, plus time estimates for other word counts."
+  "Find out how long 1,000 words take to read at different speeds, including fiction, non-fiction, and reading aloud."
 
 export const metadata: Metadata = {
   title,

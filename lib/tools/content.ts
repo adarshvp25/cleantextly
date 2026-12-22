@@ -1903,6 +1903,11 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
           "A reading time calculator estimates how long it will take an average reader to read a piece of text, based on its word count and a chosen reading speed measured in words per minute (WPM).",
       },
       {
+        question: "How long will it take to read my text?",
+        answer:
+          "Paste your text into the calculator to see an instant estimate. The time is based on your word count and selected reading speed in words per minute (WPM). Choose a preset or enter a custom speed to adjust the estimate to your pace.",
+      },
+      {
         question: "How is reading time calculated?",
         answer:
           "Reading time is calculated by dividing the word count by a reading speed in words per minute, then converting the result into seconds: (words ÷ WPM) × 60. For example, 500 words at 238 WPM works out to about 2 min 6 sec.",

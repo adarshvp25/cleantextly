@@ -38,10 +38,10 @@ export function WordCloudTool() {
     const colors = palettes[palette]
     // Place the most frequent terms first in a centred, staggered layout.
     words.forEach(([word,count],i) => {
-      const col = i % 5
-      const row = Math.floor(i / 5)
-      const x = 150 + col * 275 + (row % 2 ? 38 : 0)
-      const y = 170 + row * 105
+      const col = i % 4
+      const row = Math.floor(i / 4)
+      const x = 170 + col * 330 + (row % 2 ? 24 : 0)
+      const y = 145 + row * 92
       const size = 26 + Math.round((count/max) * 64) + (i < 3 ? 14 : 0)
       ctx.save()
       ctx.translate(x,y)

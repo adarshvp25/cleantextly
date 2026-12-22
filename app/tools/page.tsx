@@ -72,12 +72,12 @@ const toolsPageFaqs: ToolFaq[] = [
 export default function ToolsPage() {
   return (
     <main className="flex flex-1 flex-col bg-background">
-      <section className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+      <section className="mx-auto max-w-4xl px-4 pb-16 pt-16 text-center sm:pb-20 sm:pt-24">
+        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
           Free Online Text Tools
         </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
           CleanTextly provides free, browser-based text processing utilities
           for cleaning, formatting, converting, and analyzing text. No
           sign-up required — everything runs instantly in your browser.
@@ -87,7 +87,7 @@ export default function ToolsPage() {
       <section
         id="tools"
         aria-labelledby="tools-heading"
-        className="w-full border-t border-border bg-muted/30 py-20 sm:py-28"
+        className="w-full border-y border-border/70 bg-muted/40 py-16 sm:py-20"
       >
         <div className="mx-auto max-w-5xl px-4">
           <SectionHeading

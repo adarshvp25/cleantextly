@@ -8,7 +8,7 @@ import { siteConfig, ogImage } from "@/lib/site"
 
 const title = "Text Reverser Online – Reverse Text & Words Instantly"
 const description =
-  "Use this free online text reverser to write text backwards. Reverse every character, switch word order, reverse each word, or flip lines instantly in your browser."
+  "Reverse text online by character, word order, individual words, or lines with this free text reverser."
 
 export const metadata: Metadata = {
   title,

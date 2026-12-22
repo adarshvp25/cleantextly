@@ -8,7 +8,7 @@ import { siteConfig, ogImage } from "@/lib/site"
 
 const title = "Free Word Counter – Count Words Online Instantly"
 const description =
-  "Count how many words are in any text, essay or paragraph with a free online word counter. See live word, character, sentence and reading-time totals in your browser."
+  "Count words in text, essays, or paragraphs online. See live word, character, sentence, and reading-time totals for free."
 
 export const metadata: Metadata = {
   title,

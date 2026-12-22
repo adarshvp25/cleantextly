@@ -10,7 +10,7 @@ import type { ToolFeature, ToolFaq } from "@/lib/tools/content"
 
 const title = "About CleanTextly — Free Online Text Tools"
 const description =
-  "CleanTextly is a collection of free, browser-based text tools built to help developers, writers, students, and professionals clean, format, convert, and analyze text instantly."
+  "CleanTextly offers free, browser-based text tools to clean, format, convert, and analyze text. Built for developers, writers, students, and professionals."
 
 export const metadata: Metadata = {
   title,

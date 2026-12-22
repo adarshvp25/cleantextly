@@ -8,7 +8,7 @@ import { siteConfig, ogImage } from "@/lib/site"
 
 const title = "Remove Empty Lines Online – Free Blank Line Remover"
 const description =
-  "Remove empty lines and blank lines from text online instantly with this free tool. Delete whitespace-only lines while keeping your remaining text and line order intact."
+  "Remove blank and empty lines from text online. Keep the remaining content and line order with this free browser tool."
 
 export const metadata: Metadata = {
   title,

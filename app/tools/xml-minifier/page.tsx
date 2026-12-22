@@ -8,7 +8,7 @@ import { siteConfig, ogImage } from "@/lib/site"
 
 const title = "XML Minifier & Compressor Online - Free XML Minify Tool"
 const description =
-  "Minify XML online for free. Paste pretty-printed or messy XML and get a compact, single-line XML compressor result instantly — entirely in your browser, no upload required."
+  "Minify XML online into compact, single-line markup. Paste formatted XML and compress it instantly in your browser."
 
 export const metadata: Metadata = {
   title,

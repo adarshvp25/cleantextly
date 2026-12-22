@@ -16,11 +16,24 @@ function analyze(input: string) {
   const averageSentence = sentences.length ? Math.round(words.length/sentences.length) : 0
   const vocabulary = words.length ? Math.round(new Set(words.map(w=>w.toLocaleLowerCase())).size/words.length*100) : 0
   const readingMinutes = words.length ? Math.max(1,Math.ceil(words.length/238)) : 0
-  let style="The Explorer", note="Your text mixes ideas and vocabulary. Keep experimenting with your voice."
-  if(words.length && averageSentence<=9){style="The Straight Shooter";note="You tend to get to the point with short, direct sentences."}
-  else if(averageSentence>=22){style="The Deep Thinker";note="Your sentences give ideas room to develop and connect."}
-  else if(paragraphs.length>=4){style="The Story Builder";note="You organize thoughts into distinct sections and build a longer flow."}
-  else if(vocabulary>=65){style="The Word Wanderer";note="You use a varied vocabulary across this sample."}
+  // Score each writing vibe independently so one simple threshold cannot
+  // dominate every result. Require enough text before assigning a strong label.
+  const scores = {
+    "The Explorer": 1,
+    "The Straight Shooter": words.length >= 20 && averageSentence <= 12 ? 2 + (averageSentence <= 8 ? 1 : 0) : 0,
+    "The Deep Thinker": words.length >= 20 && averageSentence >= 20 ? 2 + (averageSentence >= 26 ? 1 : 0) : 0,
+    "The Story Builder": words.length >= 60 && paragraphs.length >= 3 ? 2 + (paragraphs.length >= 6 ? 1 : 0) : 0,
+    "The Word Wanderer": words.length >= 30 && vocabulary >= 65 ? 2 + (vocabulary >= 75 ? 1 : 0) : 0,
+  }
+  const notes = {
+    "The Explorer": "Your writing explores a mix of ideas and patterns. Keep experimenting with your voice.",
+    "The Straight Shooter": "You tend to get to the point with short, direct sentences.",
+    "The Deep Thinker": "Your sentences give ideas room to develop and connect.",
+    "The Story Builder": "You organize thoughts into distinct sections and build a longer flow.",
+    "The Word Wanderer": "You use a varied vocabulary across this sample.",
+  }
+  const style = Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0]
+  const note = notes[style as keyof typeof notes]
   return {words:words.length,characters:input.length,sentences:sentences.length,paragraphs:paragraphs.length,longestWord,averageSentence,vocabulary,readingMinutes,topWords,style,note}
 }
 export function TextWrappedTool(){

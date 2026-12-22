@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import { ArrowDownAZ, ArrowLeftRight, Binary, Braces, CaseSensitive, Clock, CodeXml, CopyX, Eraser, FileSpreadsheet, FlipHorizontal, FoldHorizontal, Hash, IndentIncrease, Link2, ListOrdered, ListTree, Minimize2, Regex, ReplaceAll, Route, Type, UnfoldHorizontal } from "lucide-react"
+import { ArrowDownAZ, ArrowLeftRight, Binary, Braces, CaseSensitive, Clock, Cloud, CodeXml, CopyX, Eraser, FileSpreadsheet, FlipHorizontal, FoldHorizontal, Hash, IndentIncrease, Link2, ListOrdered, ListTree, Minimize2, Regex, ReplaceAll, Route, Type, UnfoldHorizontal } from "lucide-react"
 
 export type Tool = {
   name: string
@@ -15,6 +15,14 @@ export type Tool = {
 }
 
 export const tools: Tool[] = [
+  {
+    name: "Word Cloud Generator",
+    description: "Turn text into colourful word cloud artwork you can download and share.",
+    icon: Cloud,
+    href: "/tools/word-cloud-generator",
+    category: "creative-tools",
+    featured: 0,
+  },
   {
     name: "Remove Duplicate Lines",
     description: "Delete repeated lines from any block of text.",

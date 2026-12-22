@@ -1,15 +1,14 @@
 import Link from "next/link"
+import { Sparkles } from "lucide-react"
 
 export function Logo() {
   return (
-    <Link
-      href="/"
-      aria-label="CleanTextly"
-      className="flex items-center text-2xl font-bold tracking-tight md:text-3xl"
-    >
-      <span className="text-[#0F172A]">Clean</span>
-      <span className="bg-linear-to-r from-[#2563EB] to-[#06B6D4] bg-clip-text text-transparent">
-        Textly
+    <Link href="/" aria-label="CleanTextly home" className="group flex items-center gap-2.5">
+      <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:-rotate-6">
+        <Sparkles aria-hidden="true" className="size-5" />
+      </span>
+      <span className="text-[1.35rem] font-extrabold tracking-[-0.055em] text-foreground">
+        Clean<span className="text-primary">Textly</span>
       </span>
     </Link>
   )

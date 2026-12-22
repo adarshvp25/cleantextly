@@ -12,6 +12,7 @@ export const staticPages: StaticPage[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/tools", changeFrequency: "weekly", priority: 0.9 },
   { path: "/text-wrapped", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/tools/word-cloud-generator", changeFrequency: "weekly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/categories", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.6 },

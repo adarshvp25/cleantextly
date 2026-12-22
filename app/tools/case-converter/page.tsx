@@ -8,7 +8,7 @@ import { siteConfig, ogImage } from "@/lib/site"
 
 const title = "Case Converter Online – Uppercase, Lowercase & Title Case"
 const description =
-  "Free online text case converter. Instantly change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more, right in your browser."
+  "Convert text online to uppercase, lowercase, Title Case, Sentence case, camelCase, snake_case, and more with this free tool."
 
 export const metadata: Metadata = {
   title,

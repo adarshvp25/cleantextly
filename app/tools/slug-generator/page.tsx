@@ -6,9 +6,9 @@ import { ToolStructuredData } from "@/components/tools/content/tool-structured-d
 import { toolContent } from "@/lib/tools/content"
 import { siteConfig, ogImage } from "@/lib/site"
 
-const title = "Slug Generator – Free URL Slug Generator Online"
+const title = "Free Slug Generator – SEO-Friendly URL Slug Maker"
 const description =
-  "Create clean, SEO-friendly URL slugs online for free. Enter a title or text to generate lowercase, URL-ready slugs instantly in your browser."
+  "Create SEO-friendly URL slugs online for free. Turn a title or text into a clean, lowercase, hyphenated URL slug instantly in your browser."
 
 export const metadata: Metadata = {
   title,
@@ -46,11 +46,10 @@ export default function SlugGeneratorPage() {
       <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Slug Generator
+            Free Online Slug Generator
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Turn titles or text into clean, lowercase, URL-ready slugs
-            instantly in your browser.
+            Turn any title or text into a clean, SEO-friendly URL slug with lowercase words and hyphens, instantly in your browser.
           </p>
         </div>
 

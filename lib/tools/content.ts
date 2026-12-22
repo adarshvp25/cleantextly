@@ -1423,7 +1423,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/remove-extra-spaces": {
     introduction:
-      "CleanTextly's free online Remove Extra Spaces tool gives you three ways to clean text: collapse repeated spaces and tabs, remove every ordinary space and tab, or remove all whitespace including line breaks. Paste text from a document, spreadsheet, or message and see the result update instantly in your browser. Your text is never uploaded.",
+      "Remove extra spaces from text with CleanTextly's free online whitespace remover. Collapse double or repeated spaces and tabs to a single space, delete spaces and tabs while preserving line breaks, or remove all whitespace including newlines. Paste text copied from Word, PDFs, spreadsheets, emails, or web pages and see the cleaned result instantly in your browser. Your text is never uploaded.",
     features: [
       {
         title: "Three Cleanup Modes",
@@ -1511,6 +1511,11 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
           "Paste your text into the Input box and keep Collapse Extra Spaces selected. Repeated spaces and tabs are reduced to one space automatically, while line breaks remain.",
       },
       {
+        question: "How do I remove double spaces between words?",
+        answer:
+          "Select Collapse Extra Spaces and paste your text. The tool reduces repeated spaces or tabs between words to one space, while keeping your line breaks and paragraph structure.",
+      },
+      {
         question: "How do I remove all spaces from text?",
         answer:
           "Choose Remove All Spaces. The tool deletes ordinary spaces and tabs throughout your text but keeps line breaks, so separate lines remain separate.",
@@ -1519,6 +1524,11 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
         question: "How do I remove all whitespace from text?",
         answer:
           "Choose Remove All Whitespace to delete spaces, tabs, and line breaks, joining the remaining characters into one continuous string.",
+      },
+      {
+        question: "Can I remove spaces from text without deleting line breaks?",
+        answer:
+          "Yes. Choose Remove All Spaces to delete ordinary spaces and tabs while keeping each line break. If you want to preserve one space between words instead, use Collapse Extra Spaces. Avoid Remove All Whitespace when line breaks need to remain.",
       },
       {
         question: "What's the difference between the three cleanup modes?",

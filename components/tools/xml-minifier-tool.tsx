@@ -104,6 +104,7 @@ export function XmlMinifierTool() {
         <DownloadButton
           value={result.output}
           filename="minified.xml"
+          label="Download XML"
           disabled={!result.output || !!result.error}
         />
         <Button

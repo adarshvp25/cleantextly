@@ -43,11 +43,84 @@ type XmlElementNode = {
 }
 type XmlNode = XmlTextNode | XmlCDataNode | XmlCommentNode | XmlPiNode | XmlElementNode
 
-// XML names may contain a namespace prefix ("x:item") plus letters,
-// digits, ".", "_", "-". This is a pragmatic ASCII subset of the full XML
-// Name grammar (which also allows many non-ASCII Unicode ranges) — see
-// the "Known limitations" note in the final report.
-const NAME_PATTERN = /^[a-zA-Z_][\w.:-]*/
+// XML 1.0 (Fifth Edition) NameStartChar and NameChar ranges.
+function isXmlNameStartChar(codePoint: number): boolean {
+  return (
+    codePoint === 0x3a ||
+    codePoint === 0x5f ||
+    (codePoint >= 0x41 && codePoint <= 0x5a) ||
+    (codePoint >= 0x61 && codePoint <= 0x7a) ||
+    (codePoint >= 0xc0 && codePoint <= 0xd6) ||
+    (codePoint >= 0xd8 && codePoint <= 0xf6) ||
+    (codePoint >= 0xf8 && codePoint <= 0x2ff) ||
+    (codePoint >= 0x370 && codePoint <= 0x37d) ||
+    (codePoint >= 0x37f && codePoint <= 0x1fff) ||
+    (codePoint >= 0x200c && codePoint <= 0x200d) ||
+    (codePoint >= 0x2070 && codePoint <= 0x218f) ||
+    (codePoint >= 0x2c00 && codePoint <= 0x2fef) ||
+    (codePoint >= 0x3001 && codePoint <= 0xd7ff) ||
+    (codePoint >= 0xf900 && codePoint <= 0xfdcf) ||
+    (codePoint >= 0xfdf0 && codePoint <= 0xfffd) ||
+    (codePoint >= 0x10000 && codePoint <= 0xeffff)
+  )
+}
+
+function isXmlNameChar(codePoint: number): boolean {
+  return (
+    isXmlNameStartChar(codePoint) ||
+    codePoint === 0x2d ||
+    codePoint === 0x2e ||
+    (codePoint >= 0x30 && codePoint <= 0x39) ||
+    codePoint === 0xb7 ||
+    (codePoint >= 0x300 && codePoint <= 0x36f) ||
+    (codePoint >= 0x203f && codePoint <= 0x2040)
+  )
+}
+
+function readXmlName(input: string, start: number): { name: string; end: number } | null {
+  let offset = start
+  const first = input.codePointAt(offset)
+  if (first === undefined || !isXmlNameStartChar(first)) return null
+  offset += first > 0xffff ? 2 : 1
+
+  while (offset < input.length) {
+    const codePoint = input.codePointAt(offset)
+    if (codePoint === undefined || !isXmlNameChar(codePoint)) break
+    offset += codePoint > 0xffff ? 2 : 1
+  }
+
+  return { name: input.slice(start, offset), end: offset }
+}
+
+// Normalize whitespace between attributes, never inside quoted values.
+function normalizeAttributeSpacing(attributes: string): string {
+  let output = ""
+  let quote: string | null = null
+  let pendingSpace = false
+
+  for (const character of attributes.trim()) {
+    if (quote) {
+      output += character
+      if (character === quote) quote = null
+      continue
+    }
+
+    if (character === '"' || character === "'") {
+      if (pendingSpace && output) output += " "
+      pendingSpace = false
+      quote = character
+      output += character
+    } else if (/\s/.test(character)) {
+      pendingSpace = true
+    } else {
+      if (pendingSpace && output) output += " "
+      pendingSpace = false
+      output += character
+    }
+  }
+
+  return output
+}
 
 type ScannedTag = {
   name: string
@@ -71,13 +144,13 @@ function scanTag(input: string, start: number): ScannedTag {
     i++
   }
 
-  const nameMatch = NAME_PATTERN.exec(input.slice(i))
-  if (!nameMatch) {
+  const parsedName = readXmlName(input, i)
+  if (!parsedName) {
     throw new XmlSyntaxError(`Malformed tag near position ${start}: expected an element name.`)
   }
 
-  const name = nameMatch[0]
-  i += name.length
+  const name = parsedName.name
+  i = parsedName.end
   const attrsStart = i
   let quote: string | null = null
 
@@ -99,7 +172,11 @@ function scanTag(input: string, start: number): ScannedTag {
     if (ch === ">") {
       const selfClosing = !closing && input[i - 1] === "/"
       const attrsEnd = selfClosing ? i - 1 : i
-      const attrs = input.slice(attrsStart, attrsEnd).replace(/\s+/g, " ").trim()
+      const rawAttributes = input.slice(attrsStart, attrsEnd)
+      if (closing && rawAttributes.trim()) {
+        throw new XmlSyntaxError(`Closing tag </${name}> cannot contain attributes.`)
+      }
+      const attrs = normalizeAttributeSpacing(rawAttributes)
       return { name, attrs, selfClosing, closing, end: i + 1 }
     }
 
@@ -244,7 +321,7 @@ function parseXml(input: string): { roots: XmlNode[]; declaration: string | null
       continue
     }
 
-    if (/^[a-zA-Z_]/.test(input[i + 1] ?? "")) {
+    if (isXmlNameStartChar(input.codePointAt(i + 1) ?? -1)) {
       const opened = scanTag(input, i)
       const node: XmlElementNode = {
         type: "element",
@@ -304,15 +381,17 @@ function isMeaningfulTextLike(node: XmlNode): boolean {
 // tag names carry no universal inline/block meaning, so the decision is
 // made structurally instead.
 function hasMixedContent(node: XmlElementNode): boolean {
-  return node.children.some(isMeaningfulTextLike)
+  return node.children.some(isMeaningfulTextLike) || hasInlineWhitespaceText(node)
 }
 
-function collapseWhitespace(text: string): string {
-  return text.trim().replace(/\s+/g, " ")
-}
-
-function collapseInternalWhitespace(text: string): string {
-  return text.replace(/\s+/g, " ")
+function hasInlineWhitespaceText(node: XmlElementNode): boolean {
+  return node.children.some(
+    (child) =>
+      child.type === "text" &&
+      child.value.length > 0 &&
+      !child.value.trim() &&
+      !/[\r\n]/.test(child.value)
+  )
 }
 
 // Flattens a node (and everything nested inside it) into a single string
@@ -320,7 +399,7 @@ function collapseInternalWhitespace(text: string): string {
 // and for an element with mixed content, where the whole subtree renders
 // as one flowing line once that decision is made at the top of the run.
 function renderFlat(node: XmlNode): string {
-  if (node.type === "text") return collapseInternalWhitespace(node.value)
+  if (node.type === "text") return node.value
   if (node.type === "cdata") return `<![CDATA[${node.content}]]>`
   if (node.type === "comment" || node.type === "pi") return node.value
 
@@ -345,7 +424,7 @@ function printNode(node: XmlNode, depth: number, indentUnit: string, lines: stri
   const pad = indentUnit.repeat(depth)
 
   if (node.type === "text") {
-    lines.push(pad + collapseWhitespace(node.value))
+    lines.push(pad + node.value)
     return
   }
   if (node.type === "cdata") {
@@ -375,7 +454,7 @@ function printNode(node: XmlNode, depth: number, indentUnit: string, lines: stri
   // Mixed content (character data directly alongside child elements) is
   // kept as one flowing line so no whitespace is added or lost around it.
   if (hasMixedContent(node)) {
-    const inner = node.children.map(renderFlat).join("").trim()
+    const inner = node.children.map(renderFlat).join("")
     lines.push(pad + `<${openTag}>${inner}</${node.name}>`)
     return
   }

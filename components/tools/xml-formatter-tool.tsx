@@ -63,6 +63,7 @@ export function XmlFormatterTool() {
     const value = event.target.value
     setInput(value)
     setFileName("")
+    setResult({ output: "" })
     setValidation({ status: "idle" })
 
     if (pastedRef.current) {
@@ -206,6 +207,7 @@ export function XmlFormatterTool() {
         <DownloadButton
           value={result.output}
           filename="formatted.xml"
+          label="Download XML"
           disabled={!result.output || !!result.error}
         />
         <Button

@@ -200,7 +200,7 @@ export function XmlFormatterTool() {
           Format XML
         </Button>
         <Button type="button" variant="outline" onClick={handleValidate} disabled={!input}>
-          Validate XML
+          Check XML
         </Button>
         <CopyButton value={result.output} disabled={!result.output || !!result.error} />
         <DownloadButton

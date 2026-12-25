@@ -188,7 +188,7 @@ export function XmlFormatterTool() {
           <ValidationMessage
             status={validation.status}
             message={validation.message}
-            validMessage="XML is well-formed."
+            validMessage="No structural XML errors detected."
           />
         </div>
       </div>
@@ -220,7 +220,7 @@ export function XmlFormatterTool() {
 
       <p className="text-xs text-muted-foreground">
         XML is read and processed locally in your browser. Uploaded files are not sent to a server.
-        Validation checks XML well-formedness; it does not validate against an XSD or DTD schema.
+        The check catches common structural markup errors; it does not validate against an XSD or DTD schema.
       </p>
     </div>
   )

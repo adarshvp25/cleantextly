@@ -9,10 +9,12 @@ export function DownloadButton({
   value,
   filename,
   disabled,
+  label = "Download TXT",
 }: {
   value: string
   filename: string
   disabled?: boolean
+  label?: string
 }) {
   function handleDownload() {
     downloadTextFile(filename, value)
@@ -21,7 +23,7 @@ export function DownloadButton({
   return (
     <Button type="button" variant="outline" onClick={handleDownload} disabled={disabled}>
       <Download />
-      Download TXT
+      {label}
     </Button>
   )
 }

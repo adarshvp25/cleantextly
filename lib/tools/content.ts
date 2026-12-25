@@ -1938,7 +1938,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/text-reverser": {
     introduction:
-      "CleanTextly's free online Text Reverser turns text backwards instantly as you type. Use it as a reverse text generator to flip every character, change the order of words, reverse the letters inside each word, or move the last line to the top. The result updates live, and all processing happens in your browser — your text is never uploaded.",
+      "Use this free text reverser to reverse text online instantly. Choose Reverse Text to flip every character, Reverse Words to change word order, Reverse Each Word to spell each word backwards, or Reverse Lines to move the last line to the top. The result updates as you type, and all processing happens in your browser — your text is never uploaded.",
     features: [
       {
         title: "Reverse Text",

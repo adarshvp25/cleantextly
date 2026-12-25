@@ -7,9 +7,9 @@ import { ToolStructuredData } from "@/components/tools/content/tool-structured-d
 import { toolContent } from "@/lib/tools/content"
 import { siteConfig, ogImage } from "@/lib/site"
 
-const title = "Free XML Formatter & Validator – XML Beautifier Online"
+const title = "Free XML Formatter & Syntax Checker – XML Beautifier Online"
 const description =
-  "Format, beautify, and check XML online. Paste markup or upload an XML file, choose 2-space, 4-space, or tab indentation, and download the result. Private and browser-based."
+  "Format and beautify XML online, check common syntax errors, and upload or download XML files. Choose 2-space, 4-space, or tab indentation. Private and browser-based."
 
 export const metadata: Metadata = {
   title,
@@ -39,7 +39,7 @@ export default function XmlFormatterPage() {
   return (
     <main className="flex flex-1 flex-col bg-background">
       <ToolStructuredData
-        name="XML Formatter & Validator"
+        name="XML Formatter & Syntax Checker"
         description={description}
         path="/tools/xml-formatter"
       />
@@ -47,11 +47,11 @@ export default function XmlFormatterPage() {
       <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Free Online XML Formatter & Validator
+            Free Online XML Formatter & Syntax Checker
           </h1>
           <p className="mt-3 text-muted-foreground">
             Format and beautify XML with consistent indentation. Paste your markup or upload an
-            XML file, check it for well-formedness, and download clean, readable output — all in
+            XML file, check for common structural syntax errors, and download clean, readable output — all in
             your browser.
           </p>
         </div>

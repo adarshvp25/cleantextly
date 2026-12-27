@@ -844,145 +844,147 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/word-counter": {
     introduction:
-      "CleanTextly's free online Word Counter helps you find out how many words are in a text, essay, paragraph, email, or social media post. Paste or type your text to see a live word count alongside characters (with and without spaces), lines, paragraphs, sentences, and estimated reading time. Counts update as you type, and your text stays in your browser.",
+      "CleanTextly's free online Word Counter counts words in essays, paragraphs, articles, emails, and other text as you type. See live word, character, line, paragraph, and sentence totals, estimate reading and speaking time, and set a custom word limit to track how many words you have left. Your text is processed locally in your browser.",
     features: [
       {
-        title: "7 Live Statistics",
+        title: "Live Word and Text Statistics",
         description:
-          "See word count, character count (with and without spaces), lines, paragraphs, sentences, and estimated reading time all at once.",
+          "See word count, characters with and without spaces, lines, paragraphs, and sentences update instantly as you type or paste.",
       },
       {
-        title: "Instant Updates",
+        title: "Custom Essay and Assignment Word Limits",
         description:
-          "Every statistic recalculates live as you type or paste — there's nothing to click or run.",
+          "Enter a target word count for an essay, assignment, article, or other writing task. The counter shows your progress, remaining words, and how far you are over the limit.",
       },
       {
-        title: "Accurate Reading Time",
+        title: "Reading and Speaking Time Estimates",
         description:
-          "Estimated reading time is calculated at 200 words per minute and rounded up to the nearest minute.",
+          "Estimate reading time at 200 words per minute and speaking time at 130 words per minute. Actual times vary with pace.",
       },
       {
-        title: "Smart Sentence & Paragraph Detection",
+        title: "Clear Word-Counting Rules",
         description:
-          'Repeated punctuation like "..." or "!!!" counts as a single sentence ending, and consecutive blank lines count as one paragraph break.',
+          "Words are separated by whitespace. Punctuation attached to a word does not create extra words, and repeated blank lines count as one paragraph break.",
       },
       {
-        title: "100% Private",
+        title: "Private Browser-Based Counting",
         description:
-          "Everything runs locally in your browser. Your text is never uploaded, logged, or stored anywhere.",
+          "Text analysis runs locally in your browser. Your text is not uploaded to a server.",
       },
     ],
     howToUse: [
       {
         title: "Paste or type your text",
-        description: "Add the text you want to analyze into the input box.",
-      },
-      {
-        title: "Watch the stats update live",
         description:
-          "All seven statistics recalculate instantly as you type — there's no button to click.",
+          "Add an essay, paragraph, article, email, or any other text to the input box.",
       },
       {
-        title: "Copy your text",
+        title: "Check the live word count",
         description:
-          "Copy the original input text back to your clipboard with one click, if needed.",
+          "Watch the word, character, line, paragraph, sentence, reading-time, and speaking-time statistics update as you edit.",
       },
       {
-        title: "Clear to start over",
-        description: "Clear the input to reset every statistic back to zero.",
+        title: "Set an optional word limit",
+        description:
+          "Enter a positive whole number under Custom word limit to see your progress, remaining words, or words over your target.",
+      },
+      {
+        title: "Copy or clear your text",
+        description:
+          "Copy the original text with one click, or clear the text and target to start a new count.",
       },
     ],
     example: {
-      title: "Analyzing a Short Paragraph",
-      inputLabel: "Sample Text",
-      outputLabel: "Live Statistics",
+      title: "Checking an Essay Against a Word Limit",
+      inputLabel: "Essay text",
+      outputLabel: "Word count",
       input:
-        "CleanTextly is a free, browser-based text tool. It works instantly and requires no sign-up.",
+        "A clear introduction helps readers understand the topic. Each paragraph should develop one main idea with relevant evidence.",
       output:
-        "Words: 14\nCharacters: 91\nCharacters (No Spaces): 78\nLines: 1\nParagraphs: 1\nSentences: 2\nReading Time: 1 min",
+        "Words: 19\nCharacters: 124\nCharacters (No Spaces): 106\nLines: 1\nParagraphs: 1\nSentences: 2\nReading Time: 1 min\nSpeaking Time: 9 sec",
     },
     useCases: [
       {
-        title: "Meeting Word Count Requirements",
+        title: "Essay and Assignment Word Counts",
         description:
-          "Check essays, articles, or assignments against word count minimums or maximums before submitting.",
+          "Check an essay against a required minimum or maximum, set the target in the word-limit field, and see how many words remain before submission.",
       },
       {
-        title: "Estimating Reading Time",
+        title: "Paragraph and Article Length",
         description:
-          "Get a quick reading-time estimate for blog posts, emails, or scripts before publishing.",
+          "Count the words in a paragraph, report, article, or draft without manually selecting text or opening a word processor.",
       },
       {
-        title: "Checking Character Limits",
+        title: "Speech and Presentation Preparation",
         description:
-          "Verify text fits within character limits for social media posts, meta descriptions, or form fields.",
+          "Use the speaking-time estimate to get a rough idea of how long a script or presentation may take to deliver.",
       },
       {
-        title: "Analyzing Writing Structure",
+        title: "Reading-Time Planning",
         description:
-          "Use sentence and paragraph counts to spot overly long paragraphs or run-on sentences.",
+          "Estimate how long a passage or article may take to read before publishing or sharing it.",
+      },
+      {
+        title: "Character and Structure Checks",
+        description:
+          "Review character totals, sentence counts, and paragraph counts alongside the word count.",
       },
     ],
     faqs: [
       {
         question: "What is a word counter?",
         answer:
-          "A word counter is a tool that counts how many words are in a piece of text, along with related statistics like characters, sentences, and paragraphs — it's the online equivalent of the word count shown in a word processor.",
-      },
-      {
-        question: "How many words are in my text?",
-        answer:
-          "Paste or type your text into the Word Counter. The Words statistic shows the total immediately and updates as you edit, so you can check how many words are in a sentence, paragraph, essay, or longer document.",
-      },
-      {
-        question: "How many words is this?",
-        answer:
-          "Paste the text you want to check into the box above. The live Words total shows how many words are in your text, whether it is a sentence, paragraph, essay, article, or message. The count updates automatically whenever you edit the text.",
+          "A word counter is an online tool that counts the words in text and can also report related measurements such as characters, sentences, paragraphs, and estimated reading time.",
       },
       {
         question: "How do I count words online?",
         answer:
-          "Paste or type your text into the Input box — the Words statistic, along with every other statistic, updates instantly with nothing to click or upload.",
+          "Paste or type your text into the input box. The word total and other text statistics update automatically as you edit, with no upload or sign-up required.",
+      },
+      {
+        question: "How many words are in my essay or paragraph?",
+        answer:
+          "Paste the essay or paragraph into the counter. The Words statistic shows the total immediately. You can also enter a target under Custom word limit to see how many words remain or how far you are over your target.",
+      },
+      {
+        question: "Can I set a word limit for an essay or assignment?",
+        answer:
+          "Yes. Enter a positive whole number in the Target words field. The tool compares your live word count with that target and shows remaining words, or the number of words over the limit.",
+      },
+      {
+        question: "Does the word counter show how many words I have left?",
+        answer:
+          "Yes. After you set a custom word limit, the counter subtracts your current word count from the target and displays the remaining words. If your text exceeds the target, it shows how many words you are over instead.",
       },
       {
         question: "How are words counted, and does punctuation affect the count?",
         answer:
-          "Words are counted as text separated by whitespace, so punctuation attached to a word — like a comma, period, or apostrophe — doesn't split it into multiple words or change the count. Multiple spaces between words are also treated as a single separator, so extra spacing never inflates the total.",
+          "Words are separated by whitespace. Punctuation attached to a word, such as a comma, period, or apostrophe, does not split it into multiple words. Multiple spaces between words are treated as a single separator.",
       },
       {
         question: "What's the difference between word count and character count?",
         answer:
-          "Word count measures how many words your text contains, split by whitespace, while character count measures every individual character, including letters, numbers, punctuation, and spaces. A single word can be many characters long, so the two numbers are usually very different — this tool shows both, along with a character count without spaces.",
-      },
-      {
-        question: "What's the difference between Characters and Characters (No Spaces)?",
-        answer:
-          "Characters counts every character exactly as typed, including spaces, tabs, and line breaks. Characters (No Spaces) removes all whitespace before counting.",
+          "Word count measures the number of whitespace-separated words. Character count measures individual characters, including letters, numbers, punctuation, spaces, and line breaks. This tool shows both total characters and characters without whitespace.",
       },
       {
         question: "How is reading time calculated?",
         answer:
-          "Reading time is estimated at 200 words per minute and always rounded up, so even a single word shows a 1-minute estimate.",
+          "Reading time is estimated at 200 words per minute and rounded up to the next whole minute. It is a rough guide, since actual reading speed varies.",
       },
       {
-        question: "What counts as a sentence?",
+        question: "How is speaking time calculated?",
         answer:
-          'A sentence ends with one or more of . ! or ? — repeated punctuation like "..." or "!!!" still counts as a single sentence ending, not several.',
+          "Speaking time is estimated at 130 words per minute and displayed in minutes and seconds. Your actual delivery time depends on your speaking pace and pauses.",
       },
       {
         question: "How are paragraphs counted?",
         answer:
-          "A new paragraph starts after one or more blank lines. Lines grouped together with no blank line between them count as a single paragraph.",
-      },
-      {
-        question: "Does the Copy button copy my original text or the statistics?",
-        answer:
-          "It copies your original input text — the statistics are just a live summary and aren't included in what's copied.",
+          "A new paragraph starts after one or more blank lines. Consecutive blank lines act as a single paragraph break, and leading or trailing blank lines do not add paragraphs.",
       },
       {
         question: "Is my text uploaded to a server?",
         answer:
-          "No. All counting happens entirely in your browser. Your text is never sent to a server or stored.",
+          "No. Word counting and time estimates are calculated locally in your browser. Your text is not sent to a server.",
       },
     ],
     relatedTools: [

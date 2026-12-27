@@ -901,7 +901,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       input:
         "A clear introduction helps readers understand the topic. Each paragraph should develop one main idea with relevant evidence.",
       output:
-        "Words: 19\nCharacters: 124\nCharacters (No Spaces): 106\nLines: 1\nParagraphs: 1\nSentences: 2\nReading Time: 1 min\nSpeaking Time: 9 sec",
+        "Words: 18\nCharacters: 124\nCharacters (No Spaces): 107\nLines: 1\nParagraphs: 1\nSentences: 2\nReading Time: 1 min\nSpeaking Time: 9 sec",
     },
     useCases: [
       {

@@ -998,7 +998,7 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/character-counter": {
     introduction:
-      "Character count is the total number of characters — letters, numbers, punctuation, symbols, and spaces — in a piece of text. CleanTextly's Character Counter is a free online character counter that gives you a live count with spaces and without spaces, alongside letters, numbers, whitespace, words, sentences, paragraphs, lines, reading time, speaking time, and an estimated page count — all updating instantly as you type. Paste a post, page description, essay, or form response, and every statistic updates in your browser as you type.",
+      "Character count is the total number of characters — letters, numbers, punctuation, symbols, and spaces — in a piece of text. CleanTextly's Character Counter is a free online character counter that gives you a live count with spaces and without spaces, alongside letters, numbers, whitespace, words, sentences, paragraphs, lines, reading time, speaking time, and an estimated page count — all updating instantly as you type. Paste a post, page description, essay, or form response, set an optional character limit, and track the remaining count or overage as you edit. Every calculation runs in your browser.",
     features: [
       {
         title: "Custom Character Limit Checker",

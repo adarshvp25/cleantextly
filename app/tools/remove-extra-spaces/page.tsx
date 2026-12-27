@@ -6,9 +6,9 @@ import { ToolStructuredData } from "@/components/tools/content/tool-structured-d
 import { toolContent } from "@/lib/tools/content"
 import { siteConfig, ogImage } from "@/lib/site"
 
-const title = "Remove Extra Spaces from Text Online – Free Tool"
+const title = "Remove Extra Spaces from Text – Free Online Space Remover"
 const description =
-  "Remove extra spaces from text online for free. Collapse double spaces, delete spaces and tabs, or remove all whitespace while choosing whether to keep line breaks."
+  "Remove extra spaces from text online for free. Collapse double spaces, trim leading and trailing spaces, remove spaces, or delete all whitespace. No signup required."
 
 export const metadata: Metadata = {
   title,

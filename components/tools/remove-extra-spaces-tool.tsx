@@ -60,7 +60,8 @@ export function RemoveExtraSpacesTool() {
           {mode === "collapse" &&
             "Collapse repeated spaces and tabs to one space while preserving line breaks."}
           {mode === "trim" &&
-            "Remove spaces and tabs at the start and end of each line while preserving internal spacing and the original line breaks."}\n          {mode === "remove-spaces" &&
+            "Remove spaces and tabs at the start and end of each line while preserving internal spacing and the original line breaks."}
+          {mode === "remove-spaces" &&
             "Remove every ordinary space and tab while keeping line breaks."}
           {mode === "remove-whitespace" &&
             "Remove spaces, tabs, and line breaks to join all text together."}

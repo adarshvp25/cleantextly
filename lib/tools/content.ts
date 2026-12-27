@@ -1425,32 +1425,37 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/remove-extra-spaces": {
     introduction:
-      "Remove extra spaces from text with CleanTextly's free online whitespace remover. Collapse double or repeated spaces and tabs to a single space, delete spaces and tabs while preserving line breaks, or remove all whitespace including newlines. Paste text copied from Word, PDFs, spreadsheets, emails, or web pages and see the cleaned result instantly in your browser. Your text is never uploaded.",
+      "CleanTextly's free online Remove Extra Spaces tool cleans unwanted spacing in plain text. Collapse repeated spaces and tabs, trim leading and trailing spaces on every line, remove all spaces and tabs while keeping line breaks, or remove all whitespace to join text into one string. Paste text copied from Word, PDFs, spreadsheets, emails, or web pages and see the result instantly. Processing stays in your browser, so your text is never uploaded.",
     features: [
       {
-        title: "Three Cleanup Modes",
+        title: "Four Text Cleanup Modes",
         description:
-          "Choose Collapse Extra Spaces to normalize repeated spacing, Remove All Spaces to delete spaces and tabs, or Remove All Whitespace to delete spaces, tabs, and line breaks.",
+          "Choose Collapse Extra Spaces, Trim Leading & Trailing Spaces, Remove All Spaces, or Remove All Whitespace to match the cleanup you need.",
       },
       {
-        title: "Preserves Paragraphs When Collapsing",
+        title: "Trim Line Edges Without Changing Word Spacing",
         description:
-          "The default mode keeps line breaks and blank paragraphs while trimming line edges and reducing repeated spaces or tabs to one space.",
+          "Remove spaces and tabs from the beginning and end of each line while preserving every internal space, tab, and original line break.",
       },
       {
-        title: "Instant, Live Cleanup",
+        title: "Preserves Paragraphs When Cleaning",
         description:
-          "The output and character/word statistics update immediately as you type or change the cleanup mode.",
+          "The collapse and trim modes preserve line breaks and blank paragraphs. The trim mode also keeps the original LF, CRLF, or CR line-ending characters.",
+      },
+      {
+        title: "Live Output & Text Statistics",
+        description:
+          "The cleaned result and input/output character and word counts update immediately as you type or switch modes.",
       },
       {
         title: "Copy, Paste & Download",
         description:
-          "Copy the cleaned text, paste text from your clipboard, or download the output as a .txt file.",
+          "Copy the cleaned text, paste from your clipboard, or download the output as a .txt file.",
       },
       {
-        title: "100% Private",
+        title: "Private Browser-Based Processing",
         description:
-          "Everything runs locally in your browser. Your text is never uploaded, logged, or stored anywhere.",
+          "Everything runs locally in your browser. Your text is never uploaded, logged, or stored on CleanTextly's servers.",
       },
     ],
     howToUse: [
@@ -1461,12 +1466,12 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         title: "Choose a cleanup mode",
         description:
-          "Select Collapse Extra Spaces, Remove All Spaces, or Remove All Whitespace depending on what you need to delete.",
+          "Select Collapse Extra Spaces to reduce repeated spacing, Trim Leading & Trailing Spaces to clean line edges, Remove All Spaces to delete spaces and tabs, or Remove All Whitespace to remove line breaks too.",
       },
       {
         title: "Review the live result",
         description:
-          "The output and input/output character and word counts update as you type or switch modes.",
+          "The output and input/output character and word counts update as you type or change the cleanup mode.",
       },
       {
         title: "Copy or download",
@@ -1475,15 +1480,27 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       },
     ],
     example: {
-      title: "Collapse Repeated Spaces",
-      input: "Hello    world   this   is    CleanTextly",
-      output: "Hello world this is CleanTextly",
+      title: "Trim Spaces at the Start and End of Each Line",
+      inputLabel: "Text with extra spaces",
+      outputLabel: "Trimmed text",
+      input: "   Hello   world   \n\tCleanTextly   tool  \n  Keep   internal spacing  ",
+      output: "Hello   world   \nCleanTextly   tool  \nKeep   internal spacing",
     },
     useCases: [
+      {
+        title: "Removing Leading and Trailing Spaces",
+        description:
+          "Trim accidental spaces or tabs before and after each line without changing the spacing between words.",
+      },
       {
         title: "Cleaning Text Copied From Documents",
         description:
           "Collapse repeated spaces and tabs left behind when copying text out of Word documents, PDFs, or other sources.",
+      },
+      {
+        title: "Cleaning Spreadsheet Data",
+        description:
+          "Trim line-edge whitespace from copied spreadsheet values while preserving intentional spaces inside names, labels, and phrases.",
       },
       {
         title: "Removing Spaces From Data",
@@ -1496,26 +1513,36 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
           "Remove all whitespace, including line breaks, when you need to join text into one continuous string.",
       },
       {
-        title: "Preparing Spreadsheet & Pasted Data",
-        description:
-          "Normalize inconsistent spacing in text copied from Excel, Google Sheets, or other spreadsheet cells.",
-      },
-      {
         title: "Preparing Content for Publishing",
         description:
-          "Clean up double-spaced or tab-separated text before pasting it into a CMS, Markdown file, or documentation page.",
+          "Clean up inconsistent spacing before pasting text into a CMS, Markdown file, email, or documentation page.",
       },
     ],
     faqs: [
       {
         question: "How do I remove extra spaces from text online?",
         answer:
-          "Paste your text into the Input box and keep Collapse Extra Spaces selected. Repeated spaces and tabs are reduced to one space automatically, while line breaks remain.",
+          "Paste your text into the Input box and choose Collapse Extra Spaces. Repeated spaces and tabs are reduced to one space automatically, while line breaks remain in place.",
+      },
+      {
+        question: "How do I remove leading and trailing spaces from text?",
+        answer:
+          "Choose Trim Leading & Trailing Spaces. The tool removes ordinary spaces and tabs from the beginning and end of each line, while keeping internal spacing and line breaks unchanged.",
+      },
+      {
+        question: "How do I remove spaces at the beginning or end of every line?",
+        answer:
+          "Select Trim Leading & Trailing Spaces to trim each line independently. This is useful for cleaning copied lists, spreadsheet data, and multi-line text without joining words together.",
+      },
+      {
+        question: "Does trimming remove multiple spaces between words?",
+        answer:
+          "No. Trim Leading & Trailing Spaces only removes spaces and tabs at the start and end of each line. Internal spaces and tabs are preserved exactly. Choose Collapse Extra Spaces if you also want repeated internal spaces reduced to one.",
       },
       {
         question: "How do I remove double spaces between words?",
         answer:
-          "Select Collapse Extra Spaces and paste your text. The tool reduces repeated spaces or tabs between words to one space, while keeping your line breaks and paragraph structure.",
+          "Select Collapse Extra Spaces. The tool reduces repeated spaces or tabs between words to one space, while keeping line breaks and paragraph structure.",
       },
       {
         question: "How do I remove all spaces from text?",
@@ -1530,17 +1557,17 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       {
         question: "Can I remove spaces from text without deleting line breaks?",
         answer:
-          "Yes. Choose Remove All Spaces to delete ordinary spaces and tabs while keeping each line break. If you want to preserve one space between words instead, use Collapse Extra Spaces. Avoid Remove All Whitespace when line breaks need to remain.",
+          "Yes. Choose Remove All Spaces to delete ordinary spaces and tabs while keeping line breaks. To preserve internal spaces but trim line edges, choose Trim Leading & Trailing Spaces. To keep one space between words, choose Collapse Extra Spaces.",
       },
       {
-        question: "What's the difference between the three cleanup modes?",
+        question: "What's the difference between the four cleanup modes?",
         answer:
-          "Collapse Extra Spaces keeps one space between words and preserves line breaks. Remove All Spaces deletes spaces and tabs but keeps line breaks. Remove All Whitespace deletes spaces, tabs, and line breaks.",
+          "Collapse Extra Spaces reduces repeated spaces and tabs to one. Trim Leading & Trailing Spaces removes only spaces and tabs at the start and end of each line. Remove All Spaces deletes spaces and tabs but keeps line breaks. Remove All Whitespace deletes spaces, tabs, and line breaks.",
       },
       {
         question: "Will the default mode remove blank lines or merge my paragraphs?",
         answer:
-          "No. Collapse Extra Spaces cleans horizontal spacing within each line and leaves paragraph breaks in place. The Remove All Whitespace mode is the option that removes line breaks.",
+          "No. Collapse Extra Spaces cleans horizontal spacing within each line and leaves paragraph breaks in place. Trim Leading & Trailing Spaces also preserves line breaks. Remove All Whitespace is the option that removes line breaks.",
       },
       {
         question: "Can I clean text copied from Excel, Word, PDFs, or spreadsheets?",
@@ -1558,6 +1585,8 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
       "/tools/remove-duplicate-lines",
       "/tools/remove-line-breaks",
       "/tools/find-and-replace",
+      "/tools/text-reverser",
+      "/tools/case-converter",
     ],
   },
   "/tools/remove-line-breaks": {

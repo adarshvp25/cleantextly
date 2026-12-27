@@ -1,7 +1,7 @@
 import { analyzeText } from "@/lib/tools/word-counter"
 import { countCharacters } from "@/lib/tools/text-metrics"
 
-export type RemoveExtraSpacesMode = "collapse" | "remove-spaces" | "remove-whitespace"
+export type RemoveExtraSpacesMode = "collapse" | "trim" | "remove-spaces" | "remove-whitespace"
 
 export type RemoveExtraSpacesResult = {
   output: string

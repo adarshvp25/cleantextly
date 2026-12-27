@@ -23,7 +23,6 @@ export function CharacterCounterTool() {
 
   function handleClear() {
     setInput("")
-    setCharacterLimitInput("")
   }
 
   const statItems = [

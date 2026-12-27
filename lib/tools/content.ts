@@ -998,8 +998,13 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
   },
   "/tools/character-counter": {
     introduction:
-      "Character count is the total number of characters — letters, numbers, punctuation, symbols, and spaces — in a piece of text. CleanTextly's Character Counter is a free online character counter that gives you a live count with spaces and without spaces, alongside letters, numbers, whitespace, words, sentences, paragraphs, lines, reading time, speaking time, and an estimated page count — all updating instantly as you type. Paste a post, page description, essay, or form response, and every statistic updates in your browser as you type.",
+      "Character count is the total number of characters — letters, numbers, punctuation, symbols, and spaces — in a piece of text. CleanTextly's Character Counter is a free online character counter that gives you a live count with spaces and without spaces, alongside letters, numbers, whitespace, words, sentences, paragraphs, lines, reading time, speaking time, and an estimated page count — all updating instantly as you type. Paste a post, page description, essay, or form response, set an optional character limit, and track the remaining count or overage as you edit. Every calculation runs in your browser.",
     features: [
+      {
+        title: "Custom Character Limit Checker",
+        description:
+          "Set your own maximum character count and see how many characters remain or how far over the limit your text is. The progress indicator updates live and uses the Characters (With Spaces) total.",
+      },
       {
         title: "12 Live Statistics",
         description:
@@ -1032,6 +1037,11 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
         description: "Add the text you want to analyze into the input box.",
       },
       {
+        title: "Set an optional character limit",
+        description:
+          "Enter a maximum such as 280 for a social post or another limit required by a form. The tool shows remaining characters and a live progress bar.",
+      },
+      {
         title: "Watch the stats update live",
         description:
           "All twelve statistics recalculate instantly as you type — there's no button to click.",
@@ -1056,9 +1066,9 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
     },
     useCases: [
       {
-        title: "Social & Messaging Character Limits",
+        title: "Checking Social & Messaging Character Limits",
         description:
-          "Check the length of posts, captions, and messages before publishing or sending. For SMS, encoding and provider rules affect message segments; this tool counts characters but does not calculate SMS segments.",
+          "Set a custom maximum for a post, caption, or message and see whether your text fits before publishing or sending. For SMS, encoding and provider rules affect message segments; this tool counts characters but does not calculate SMS segments.",
       },
       {
         title: "Writing SEO Titles & Meta Descriptions",
@@ -1106,6 +1116,16 @@ export const toolContent: Partial<Record<string, ToolPageContent>> = {
         question: "What's the difference between character count and word count?",
         answer:
           "Character count measures every individual character in your text, while word count measures whole words. A short word like \"a\" counts as 1 word but only 1 character, so the two numbers rarely match — this tool shows both at once.",
+      },
+      {
+        question: "Can I set my own character limit?",
+        answer:
+          "Yes. Enter a positive whole number in the Custom Character Limit field. The tool compares it with Characters (With Spaces) and shows the remaining count, the number over the limit, and a progress bar as you edit.",
+      },
+      {
+        question: "Does the custom character limit include spaces?",
+        answer:
+          "Yes. The custom limit uses Characters (With Spaces), which includes spaces, punctuation, symbols, tabs, and line breaks. The Characters (No Spaces) statistic is shown separately.",
       },
       {
         question: "How do I count characters online?",

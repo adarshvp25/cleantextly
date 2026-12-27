@@ -6,9 +6,9 @@ import { ToolStructuredData } from "@/components/tools/content/tool-structured-d
 import { toolContent } from "@/lib/tools/content"
 import { siteConfig, ogImage } from "@/lib/site"
 
-const title = "Free Character Counter – Count Characters Online"
+const title = "Free Character Counter & Character Limit Checker"
 const description =
-  "Count characters online with or without spaces. Get instant word, letter, number and text statistics with this free, private character counter."
+  "Count characters online with or without spaces, set a custom character limit, and track remaining characters instantly. Free and private."
 
 export const metadata: Metadata = {
   title,
@@ -49,8 +49,8 @@ export default function CharacterCounterPage() {
             Free Online Character Counter
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Count characters online instantly, with or without spaces, along
-            with words, letters, numbers, sentences, and lines.
+            Count characters with or without spaces, check a custom character limit,
+            and see words, letters, numbers, sentences, and lines update instantly.
           </p>
         </div>
 

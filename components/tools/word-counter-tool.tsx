@@ -96,7 +96,7 @@ export function WordCounterTool() {
               <span className="font-medium text-foreground">
                 {stats.words.toLocaleString()} of {wordLimit.toLocaleString()} words
               </span>
-              {wordsOverLimit > 0 ? (
+              {wordsOverLimit !== null && wordsOverLimit > 0 ? (
                 <span className="font-medium text-destructive">
                   {wordsOverLimit.toLocaleString()} words over the limit
                 </span>
@@ -113,7 +113,7 @@ export function WordCounterTool() {
               aria-label="Word limit progress"
             />
             <p className="text-xs text-muted-foreground">
-              {wordsOverLimit > 0
+              {wordsOverLimit !== null && wordsOverLimit > 0
                 ? "Shorten your text to meet the target."
                 : stats.words === wordLimit
                   ? "You have reached your word limit."

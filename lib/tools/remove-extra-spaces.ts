@@ -1,7 +1,7 @@
 import { analyzeText } from "@/lib/tools/word-counter"
 import { countCharacters } from "@/lib/tools/text-metrics"
 
-export type RemoveExtraSpacesMode = "collapse" | "remove-spaces" | "remove-whitespace"
+export type RemoveExtraSpacesMode = "collapse" | "trim" | "remove-spaces" | "remove-whitespace"
 
 export type RemoveExtraSpacesResult = {
   output: string
@@ -13,8 +13,8 @@ export type RemoveExtraSpacesResult = {
 }
 
 // The default mode preserves line breaks and collapses repeated ASCII
-// spaces/tabs. The other modes deliberately remove horizontal whitespace
-// or all JavaScript whitespace, respectively.
+// spaces/tabs. Trim removes only line-edge spaces/tabs. The remaining modes
+// deliberately remove horizontal whitespace or all JavaScript whitespace.
 export function removeExtraSpaces(
   input: string,
   mode: RemoveExtraSpacesMode = "collapse",
@@ -22,6 +22,14 @@ export function removeExtraSpaces(
   let output: string
 
   switch (mode) {
+    case "trim":
+      output = input
+        .split(/(\r\n|\r|\n)/)
+        .map((part, index) =>
+          index % 2 === 0 ? part.replace(/^[ \t]+|[ \t]+$/g, "") : part,
+        )
+        .join("")
+      break
     case "remove-spaces":
       output = input.replace(/[ \t]/g, "")
       break

@@ -6,9 +6,9 @@ import { ToolStructuredData } from "@/components/tools/content/tool-structured-d
 import { toolContent } from "@/lib/tools/content"
 import { siteConfig, ogImage } from "@/lib/site"
 
-const title = "Remove Extra Spaces from Text Online – Free Tool"
+const title = "Remove Extra Spaces from Text – Free Online Space Remover"
 const description =
-  "Remove extra spaces from text online for free. Collapse double spaces, delete spaces and tabs, or remove all whitespace while choosing whether to keep line breaks."
+  "Remove extra spaces from text online for free. Collapse double spaces, trim leading and trailing spaces, remove spaces, or delete all whitespace. No signup required."
 
 export const metadata: Metadata = {
   title,
@@ -46,11 +46,10 @@ export default function RemoveExtraSpacesPage() {
       <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Remove Extra Spaces from Text
+            Remove Extra Spaces from Text Online
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Clean up text your way: collapse repeated spaces, remove every
-            space and tab, or remove all whitespace including line breaks.
+            Clean up text online: collapse repeated spaces, trim spaces at the start or end of each line, remove all spaces, or remove all whitespace while preserving the line breaks you need.
           </p>
         </div>
 

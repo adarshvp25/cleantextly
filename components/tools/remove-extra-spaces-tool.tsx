@@ -16,6 +16,7 @@ import { ToolStats } from "@/components/tools/tool-stats"
 
 const MODE_OPTIONS: { value: RemoveExtraSpacesMode; label: string }[] = [
   { value: "collapse", label: "Collapse Extra Spaces" },
+  { value: "trim", label: "Trim Leading & Trailing Spaces" },
   { value: "remove-spaces", label: "Remove All Spaces" },
   { value: "remove-whitespace", label: "Remove All Whitespace" },
 ]
@@ -58,6 +59,8 @@ export function RemoveExtraSpacesTool() {
         <p className="text-sm text-muted-foreground">
           {mode === "collapse" &&
             "Collapse repeated spaces and tabs to one space while preserving line breaks."}
+          {mode === "trim" &&
+            "Remove spaces and tabs at the start and end of each line while preserving internal spacing and the original line breaks."}
           {mode === "remove-spaces" &&
             "Remove every ordinary space and tab while keeping line breaks."}
           {mode === "remove-whitespace" &&
